@@ -7,7 +7,12 @@
   "year": 2026,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "UnoCSS", "Motion"],
-  "images": [],
+  "images": [
+    "/images/spaceflow-home.webp",
+    "/images/spaceflow-portfolio.webp",
+    "/images/spaceflow-project.webp",
+    "/images/spaceflow-home-phone.webp"
+  ],
   "type": "in-progress",
   "size": "small",
   "order": 6
