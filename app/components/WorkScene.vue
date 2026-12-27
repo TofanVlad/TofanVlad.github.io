@@ -1,16 +1,8 @@
 <script setup lang="ts">
 import { sceneSlots, type SmallSceneName } from '~/three/slots'
 
-/** Models made by others. Their licences ask for these credits, also in public/licenses/models.txt. */
+/** Models whose licence asks for a credit. All models made by others are in public/licenses/models.txt. */
 const credits: Partial<Record<SmallSceneName, Record<'model' | 'author' | 'license', { name: string, url: string }>>> = {
-  horse: {
-    model: {
-      name: 'Low poly western horse',
-      url: 'https://sketchfab.com/3d-models/low-poly-western-horse-0995712a05a64d5b9b41ba3bda9da63a',
-    },
-    author: { name: 'Natural History Museum of Los Angeles County', url: 'https://sketchfab.com/NHMLA' },
-    license: { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
-  },
   boat: {
     model: {
       name: 'Low Poly Boat',
@@ -37,7 +29,7 @@ onBeforeUnmount(() => {
       <canvas ref="canvas" aria-hidden="true" class="aspect-square w-full" />
     </div>
     <h3 class="mt-4 text-xl uppercase md:text-2xl">{{ $t(`work.scenes.${name}.title`) }}</h3>
-    <p class="mt-2 leading-relaxed text-white/70">{{ $t(`work.scenes.${name}.description`) }}</p>
+    <p class="mt-2 leading-relaxed text-pretty text-white/70">{{ $t(`work.scenes.${name}.description`) }}</p>
     <i18n-t v-if="credits[name]" keypath="work.credit" tag="p" scope="global" class="mt-2 text-sm leading-relaxed text-white/60">
       <template v-for="({ name: text, url }, part) in credits[name]" :key="part" #[part]>
         <a

@@ -32,7 +32,7 @@ export async function loadSmallScenes(environment: THREE.Texture | null): Promis
   }
 }
 
-function createHorse(horse: THREE.Object3D, idle: THREE.AnimationClip, island: THREE.Object3D): SmallScene {
+function createHorse(horse: THREE.Object3D, grazing: THREE.AnimationClip, island: THREE.Object3D): SmallScene {
   const { scene, camera } = createStage([-2.5, 5, 13], 0.7)
   const light = addLights(scene, [2, 18, 2], 3, 1)
 
@@ -41,7 +41,7 @@ function createHorse(horse: THREE.Object3D, idle: THREE.AnimationClip, island: T
   island.getObjectByName('Grass')!.traverse(child => setMaterial(child, new THREE.MeshBasicMaterial({ color: '#136d15' })))
   island.scale.setScalar(0.75)
 
-  horse.scale.setScalar(1.85)
+  horse.scale.setScalar(0.66)
   horse.position.y = 0.3
   horse.rotation.y = -Math.PI / 4
   horse.traverse((child) => {
@@ -52,7 +52,7 @@ function createHorse(horse: THREE.Object3D, idle: THREE.AnimationClip, island: T
     child.frustumCulled = false
   })
   const mixer = new THREE.AnimationMixer(horse)
-  mixer.clipAction(idle).play()
+  mixer.clipAction(grazing).play()
 
   scene.add(island, horse, createFlowers(50), createRock(1.9, 0, 1.9), createRock(-0.4, 0.4, -2.6))
 
