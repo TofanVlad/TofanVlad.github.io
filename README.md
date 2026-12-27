@@ -10,7 +10,7 @@ npm run typecheck
 npm test
 ```
 
-- `app/three` holds the 3D scenes. They only run in the browser.
+- `app/three` holds the 3D scene behind the page, which only runs in the browser. `app/composables/useSceneScroll.ts` ties its changes to the sections as they scroll in.
 - `content/projects` has one JSON file per project, editable at `/admin` (Sveltia CMS). Sign in with a GitHub access token, or choose "Work with Local Repository" while developing.
 - `i18n/locales` holds the English and Romanian texts.
 - `src` is the previous Vite site's code for sections that haven't been rebuilt yet.

@@ -11,7 +11,7 @@ useHead(() => ({
 
 <template>
   <!-- Outside the page, so switching language doesn't restart the scene -->
-  <HeroCanvas />
+  <SceneCanvas />
   <SiteNav />
   <SiteMenu />
   <NuxtPage />

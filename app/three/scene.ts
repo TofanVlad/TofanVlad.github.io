@@ -1,7 +1,14 @@
 import * as THREE from 'three'
+import { createDots } from './dots'
 import { latLonToPosition, longitudeToAzimuth } from './geo'
+import { sceneStateAt, scrollProgress, type SceneState } from './progress'
+import { createSea, createSky } from './shapes'
 
+const BACKGROUND = new THREE.Color(0x0e0e0e)
+
+const CAMERA_Z = 14
 const GLOBE_RADIUS = 4
+const GLOBE_SEGMENTS = 96
 const STAR_COUNT = 1000
 const STAR_SPREAD = 25
 const MAX_PIXEL_RATIO = 2
@@ -13,21 +20,41 @@ const START_ROTATION = -longitudeToAzimuth(MOLDOVA.longitude) - 40 * (Math.PI / 
 // Radians per 60 Hz frame
 const GLOBE_SPEED = 0.001
 const STARS_SPEED = -0.0001
+const WAVE_SPEED = 0.025
 
-/** Starts the hero scene on a canvas and returns a function that tears it down. */
-export function createHeroScene(canvas: HTMLCanvasElement): () => void {
+/** Starts the scene on a canvas and returns a function that tears it down. */
+export function createScene(canvas: HTMLCanvasElement): () => void {
   const scene = new THREE.Scene()
 
   const camera = new THREE.PerspectiveCamera(65)
-  camera.position.set(0, 2, 14)
+  camera.position.set(0, 2, CAMERA_Z)
   camera.lookAt(0, 0, 0)
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
 
-  const loader = new THREE.TextureLoader()
-  const globe = createGlobe(loader)
+  // Without motion a frame is only drawn when something changed, like a texture that finished loading
+  let isStale = true
+  const loader = new THREE.TextureLoader(new THREE.LoadingManager(() => {
+    isStale = true
+  }))
+
+  const dots = createGlobeDots(loader)
+  const moldova = createMoldovaDot()
   const stars = createStars(loader)
-  scene.add(globe, stars)
+  scene.add(dots.points, moldova, stars)
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let shown: SceneState | undefined
+  let spin = START_ROTATION
+  let previousTime: number | undefined
+
+  function show(state: SceneState) {
+    dots.setShape(state.shape)
+    dots.uniforms.uOpacity.value = state.dotsOpacity
+    moldova.material.opacity = state.dotsOpacity * Math.max(0, 1 - state.shape * 4)
+    stars.material.opacity = state.starsOpacity
+    shown = state
+  }
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas
@@ -37,35 +64,43 @@ export function createHeroScene(canvas: HTMLCanvasElement): () => void {
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
     renderer.setSize(width, height, false)
-    renderer.render(scene, camera)
+    // Resizing clears the canvas. Before the first tick there is nothing to redraw yet.
+    if (shown) renderer.render(scene, camera)
   }
-
-  let previousTime: number | undefined
 
   function tick(time: number) {
     // In 60 Hz frames, so speed doesn't depend on the display; capped to not jump after a pause
     const frames = Math.min((time - (previousTime ?? time)) / (1000 / 60), 6)
     previousTime = time
 
-    globe.rotation.y += GLOBE_SPEED * frames
-    stars.rotation.y += STARS_SPEED * frames
+    const state = sceneStateAt(scrollProgress, reducedMotion.matches)
+    const isHidden = !state.starsOpacity && shown?.starsOpacity === 0
+    const isStill = reducedMotion.matches && !isStale
+      && state.shape === shown?.shape
+      && state.dotsOpacity === shown.dotsOpacity
+      && state.starsOpacity === shown.starsOpacity
+    if (isHidden || isStill) return
+
+    if (!reducedMotion.matches) {
+      spin = (spin + GLOBE_SPEED * frames) % (Math.PI * 2)
+      dots.uniforms.uTime.value = (dots.uniforms.uTime.value + WAVE_SPEED * frames) % (Math.PI * 2)
+      stars.rotation.y += STARS_SPEED * frames
+    }
+    dots.uniforms.uSpin.value = spin
+    moldova.rotation.y = spin
+
+    show(state)
+    isStale = false
     renderer.render(scene, camera)
   }
 
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(canvas)
-
-  // Browsers already pause hidden tabs; this covers scrolling past the hero
-  const visibilityObserver = new IntersectionObserver((entries) => {
-    const isVisible = entries.at(-1)!.isIntersecting
-    previousTime = undefined
-    renderer.setAnimationLoop(isVisible ? tick : null)
-  })
-  visibilityObserver.observe(canvas)
+  // Browsers pause this in hidden tabs
+  renderer.setAnimationLoop(tick)
 
   return () => {
     resizeObserver.disconnect()
-    visibilityObserver.disconnect()
     renderer.setAnimationLoop(null)
     scene.traverse((object) => {
       if (!(object instanceof THREE.Points)) return
@@ -78,21 +113,22 @@ export function createHeroScene(canvas: HTMLCanvasElement): () => void {
   }
 }
 
-function createGlobe(loader: THREE.TextureLoader) {
-  const globe = new THREE.Points(
-    new THREE.SphereGeometry(GLOBE_RADIUS, 96, 96),
-    new THREE.PointsMaterial({
-      alphaMap: loader.load('/earthspec1k_inverted.jpg'),
-      alphaHash: true,
-      color: 0xf0f0f0,
-      size: 0.02,
-      opacity: 0.7,
-    }),
-  )
-  globe.rotation.y = START_ROTATION
-  globe.add(createMoldovaDot())
+function createGlobeDots(loader: THREE.TextureLoader) {
+  const geometry = new THREE.SphereGeometry(GLOBE_RADIUS, GLOBE_SEGMENTS, GLOBE_SEGMENTS)
+  const material = new THREE.PointsMaterial({
+    alphaMap: loader.load('/earthspec1k_inverted.jpg'),
+    alphaHash: true,
+    color: 0xf0f0f0,
+    size: 0.02,
+    opacity: 0.7,
+  })
+  // A sphere has a dot at both ends of each row and column
+  const side = GLOBE_SEGMENTS + 1
 
-  return globe
+  return createDots(geometry, material, BACKGROUND, [
+    createSea(side, side, CAMERA_Z),
+    createSky(side * side),
+  ])
 }
 
 /** A green dot that fades out while Moldova is on the far side of the globe. */
