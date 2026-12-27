@@ -35,7 +35,7 @@ onUnmounted(() => {
     class="fixed inset-x-0 top-0 z-[999] border-b border-white/25 transition-colors duration-300"
     :class="{ 'bg-ink': isScrolled }"
   >
-    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 text-sm tracking-widest uppercase sm:px-8 lg:gap-9">
+    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 text-sm tracking-widest uppercase max-[359px]:gap-2 max-[359px]:tracking-wider sm:px-8 lg:gap-9">
       <NuxtLink
         :to="{ hash: '#home' }"
         :aria-current="undefined"
