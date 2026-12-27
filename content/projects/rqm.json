@@ -7,7 +7,12 @@
   "year": 2026,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "Nuxt UI", "Tailwind CSS", "Pinia", "Capacitor"],
-  "images": [],
+  "images": [
+    "/images/rqm-home.webp",
+    "/images/rqm-ordering.webp",
+    "/images/rqm-dashboard.webp",
+    "/images/rqm-home-phone.webp"
+  ],
   "link": "https://rqm.md",
   "type": "live",
   "size": "small",
