@@ -11,6 +11,7 @@ const steps = [
   // Dots leave a model when it is almost off the screen, for the next one that comes in below
   ...modelNames.map(name => ({ change: name, element: `stage-${name}`, from: 0.85, to: 0.45 })),
   { change: 'more', element: 'work-more', from: 0.8, to: 0.2 },
+  { change: 'experience', element: 'experience', from: 0.9, to: 0.2 },
   { change: 'contacts', element: 'contacts', from: 1, to: 0.2 },
 ] as const
 

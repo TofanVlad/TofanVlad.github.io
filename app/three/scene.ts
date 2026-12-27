@@ -3,8 +3,9 @@ import { createDots } from './dots'
 import { createGallery } from './gallery'
 import { latLonToPosition, longitudeToAzimuth } from './geo'
 import type { FillUniforms, Model } from './models'
-import { FIRST_MODEL, modelNames, sceneStateAt, scrollProgress, SEA, SECOND_SEA, type SceneState } from './progress'
-import { createSea, createSky } from './shapes'
+import { FIRST_MODEL, modelNames, sceneStateAt, scrollProgress, SEA, SECOND_SEA, SKY, TUNNEL, type SceneState } from './progress'
+import { createSea, createSky, createTunnel } from './shapes'
+import { createStars } from './stars'
 
 const BACKGROUND = new THREE.Color(0x0e0e0e)
 
@@ -13,9 +14,6 @@ const GLOBE_RADIUS = 4
 const GLOBE_SEGMENTS = 96
 // A sphere has a dot at both ends of each row and column
 const DOTS_PER_SIDE = GLOBE_SEGMENTS + 1
-const SHAPE_COUNT = SECOND_SEA + 2
-const STAR_COUNT = 1000
-const STAR_SPREAD = 25
 const MAX_PIXEL_RATIO = 2
 
 const MOLDOVA = { latitude: 47, longitude: 28.9 }
@@ -25,8 +23,16 @@ const START_ROTATION = -longitudeToAzimuth(MOLDOVA.longitude) - 40 * (Math.PI / 
 // Radians per 60 Hz frame
 const GLOBE_SPEED = 0.001
 const STARS_SPEED = -0.0001
+/** How far scrolling by one screen turns the stars */
+const STARS_PER_SCREEN = -0.06
 const WAVE_SPEED = 0.025
 const SWAY_SPEED = 0.006
+const TUNNEL_SPEED = 0.03
+const LIGHT_SPEED = 0.003
+/** How far scrolling by one screen flies through the tunnel */
+const TUNNEL_PER_SCREEN = 14
+/** Radius of the light that shows the constellations, in CSS pixels */
+const LIGHT_RADIUS = 320
 
 /** Frames in which a model fills with colour, or loses it */
 const FILL_FRAMES = 50
@@ -59,14 +65,21 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
   }
   const dots = createGlobeDots(loader, fillUniforms.uFillLevel)
   const moldova = createMoldovaDot()
-  const stars = createStars(loader)
-  scene.add(dots.points, moldova, stars)
+  const stars = createStars(dots.uniforms.uTime, MOLDOVA.longitude)
+  // All around the camera, behind everything else
+  stars.sky.position.copy(camera.position)
+  scene.add(dots.points, moldova, stars.sky)
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const noHover = window.matchMedia('(hover: none)')
   let shown: SceneState & { fill: number } | undefined
   let spin = START_ROTATION
   let previousTime: number | undefined
+  let previousScroll = window.scrollY
+  /** Where the mouse is, while it is over the page */
+  let mouse: THREE.Vector2 | undefined
+  const light = new THREE.Vector2()
+  let wander = 0
 
   let models: Model[] = []
   let modelsRequest: Promise<void> | undefined
@@ -114,7 +127,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
       dots.setShape(SEA, Math.round(shape), catchUp)
     }
     else {
-      const from = Math.min(Math.floor(shape), SHAPE_COUNT - 2)
+      const from = Math.min(Math.floor(shape), SKY - 1)
       dots.setShape(from, from + 1, shape - from)
     }
   }
@@ -167,11 +180,43 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
       + THREE.MathUtils.lerp(shown.bottom * size, shown.top * size + 2 * line, THREE.MathUtils.smoothstep(fill, 0, 1))
   }
 
+  function followMouse({ pointerType, clientX, clientY }: PointerEvent) {
+    if (pointerType !== 'mouse') return
+    mouse = new THREE.Vector2(clientX, clientY)
+    isStale = true
+  }
+
+  function forgetMouse() {
+    mouse = undefined
+    isStale = true
+  }
+
+  /** The light goes after the mouse. Without one it wanders over the page by itself. */
+  function moveLight(frames: number) {
+    const { clientWidth: width, clientHeight: height } = canvas
+    const target = mouse ?? new THREE.Vector2(
+      width * (0.5 + 0.4 * Math.sin(wander)),
+      height * (0.4 + 0.25 * Math.sin(2 * wander + 1)),
+    )
+    light.lerp(target, reducedMotion.matches || !shown ? 1 : 1 - 0.94 ** frames)
+
+    const radius = Math.min(LIGHT_RADIUS, width * 0.6)
+    stars.uniforms.uLight.value.set(light.x, height - light.y, radius).multiplyScalar(renderer.getPixelRatio())
+  }
+
+  /** Always slowly ahead, and with the scroll. From the sea it starts at the same end each time. */
+  function flyThroughTunnel(state: SceneState, frames: number, scrolled: number) {
+    const { uTravel } = dots.uniforms
+    uTravel.value = state.shape > SECOND_SEA ? uTravel.value + TUNNEL_SPEED * frames + TUNNEL_PER_SCREEN * scrolled : 0
+  }
+
   function show(state: SceneState) {
     showDots(state.shape)
     showModel(state)
     dots.uniforms.uOpacity.value = state.dotsOpacity
     moldova.material.opacity = state.dotsOpacity * Math.max(0, 1 - state.shape * 4)
+    // Hardly any stars inside the tunnel
+    stars.uniforms.uOpacity.value = 1 - 0.9 * Math.max(0, 1 - Math.abs(state.shape - TUNNEL))
     shown = { ...state, fill }
   }
 
@@ -183,7 +228,13 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     camera.updateProjectionMatrix()
 
     placeModels()
+    // Next to the text on a landscape screen, behind it on a portrait one
+    const isLandscape = width > height
+    dots.uniforms.uTunnelSlope.value = isLandscape ? 0.45 * Math.tan(camera.fov / 2 * (Math.PI / 180)) * camera.aspect : 0
+    dots.uniforms.uTunnelLight.value = isLandscape ? 0.9 : 0.32
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
+    stars.uniforms.uPixelRatio.value = renderer.getPixelRatio()
+    isStale = true
     renderer.setSize(width, height, false)
     // Resizing clears the canvas. Before the first tick there is nothing to redraw yet.
     if (shown) renderer.render(scene, camera)
@@ -208,14 +259,19 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     // Once the page starts scrolling, there is still time before the first model
     if (state.shape > 0) modelsRequest ??= requestModels()
 
+    const scrolled = (window.scrollY - previousScroll) / canvas.clientHeight
+    previousScroll = window.scrollY
     if (!reducedMotion.matches) {
       spin = (spin + GLOBE_SPEED * frames) % (Math.PI * 2)
       dots.uniforms.uTime.value = (dots.uniforms.uTime.value + WAVE_SPEED * frames) % (Math.PI * 2)
-      stars.rotation.y += STARS_SPEED * frames
+      stars.sky.rotation.y += STARS_SPEED * frames + STARS_PER_SCREEN * scrolled
+      wander = (wander + LIGHT_SPEED * frames) % (Math.PI * 2)
       sway = (sway + SWAY_SPEED * frames) % (Math.PI * 2)
+      flyThroughTunnel(state, frames, scrolled)
     }
     dots.uniforms.uSpin.value = spin
     moldova.rotation.y = spin
+    moveLight(frames)
 
     show(state)
     isStale = false
@@ -224,12 +280,16 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(canvas)
+  window.addEventListener('pointermove', followMouse, { passive: true })
+  document.documentElement.addEventListener('pointerleave', forgetMouse)
   // Browsers pause this in hidden tabs
   renderer.setAnimationLoop(tick)
 
   return () => {
     isDisposed = true
     resizeObserver.disconnect()
+    window.removeEventListener('pointermove', followMouse)
+    document.documentElement.removeEventListener('pointerleave', forgetMouse)
     renderer.setAnimationLoop(null)
     gallery.dispose()
     scene.traverse((object) => {
@@ -265,6 +325,7 @@ function createGlobeDots(loader: THREE.TextureLoader, fillLevel: THREE.IUniform<
     // The models take their places when they have loaded
     ...modelNames.map(() => sea),
     sea,
+    createTunnel(DOTS_PER_SIDE, DOTS_PER_SIDE),
     createSky(DOTS_PER_SIDE ** 2),
   ], fillLevel)
 }
@@ -304,25 +365,4 @@ function createMoldovaDot() {
   dot.renderOrder = 1
 
   return dot
-}
-
-function createStars(loader: THREE.TextureLoader) {
-  const positions = Float32Array.from(
-    { length: STAR_COUNT * 3 },
-    () => (Math.random() - 0.5) * STAR_SPREAD,
-  )
-
-  const stars = new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(positions, 3)),
-    new THREE.PointsMaterial({
-      size: 0.05,
-      map: loader.load('/star.png'),
-      transparent: true,
-      depthWrite: false,
-    }),
-  )
-  // Before the models, so no star shows in front of one
-  stars.renderOrder = -1
-
-  return stars
 }

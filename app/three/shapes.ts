@@ -1,6 +1,6 @@
 /** What the dots form. Every shape places the same dots, in the same order. */
 export interface Shape {
-  kind: 'globe' | 'sea' | 'sky' | 'model'
+  kind: 'globe' | 'sea' | 'tunnel' | 'sky' | 'model'
   positions: ArrayLike<number>
   /** Dot size, relative to the globe's */
   dotSize: number
@@ -39,6 +39,40 @@ export function createSea(columns: number, rings: number, cameraZ: number): Shap
   }
 
   return { kind: 'sea', positions, dotSize: 1.6 }
+}
+
+/** Distance after which the tunnel's rings start again from the far end. */
+export const TUNNEL_LENGTH = 72
+
+/**
+ * The sea curled up into a tunnel: its lines become rings around the camera, and every third
+ * ring of the globe makes lines along the tunnel. Instead of coordinates, each dot has its place
+ * around the tunnel (0 is the bottom, -0.5 and 0.5 meet at the top) and its distance.
+ */
+export function createTunnel(columns: number, rings: number): Shape {
+  const ringsPerSegment = 3
+  const segments = Math.ceil(rings / ringsPerSegment)
+  const spacing = TUNNEL_LENGTH / segments
+  const linesAlong = 16
+
+  const positions = new Float32Array(columns * rings * 3)
+  for (let ring = 0; ring < rings; ring++) {
+    const distance = TUNNEL_LENGTH - (Math.floor(ring / ringsPerSegment) + 1) * spacing
+    const isAlong = ring % ringsPerSegment === ringsPerSegment - 1
+
+    for (let column = 0; column < columns; column++) {
+      // Same places from left to right as in the sea
+      const across = (column + (ring % ringsPerSegment) / 2) / (columns - 1) - 0.25
+      const dotsPerLine = columns / linesAlong
+      positions.set([
+        isAlong ? Math.floor(column / dotsPerLine) / linesAlong - 0.25 : across,
+        0,
+        distance + (isAlong ? (column % dotsPerLine) / dotsPerLine * spacing : 0),
+      ], (ring * columns + column) * 3)
+    }
+  }
+
+  return { kind: 'tunnel', positions, dotSize: 1.6 }
 }
 
 /** Dots scattered over the whole view, none close enough to the camera to look like a square. */

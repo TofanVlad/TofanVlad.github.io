@@ -6,7 +6,8 @@
         "contacts": "Contacte",
         "menu": "Meniu",
         "work": "3D",
-        "game": "Joc"
+        "game": "Joc",
+        "experience": "Experiență"
     },
     "header": {
         "based": "SITUAT ÎN MOLDOVA",
@@ -126,6 +127,34 @@
             "wrong": "steag greșit",
             "mine": "mină"
         }
+    },
+    "experience": {
+        "title": "Experiență",
+        "role": "Frontend developer",
+        "jobs": {
+            "triseidon": "Site-uri responsive și modulare pentru clienți și scene 3D animate la comandă, făcute cu Three.js și Blender.",
+            "tweenyone": "Pagini întregi construite după cerințele fiecărui client, care arată bine pe orice ecran."
+        },
+        "education": "Educație",
+        "schools": {
+            "utm": {
+                "name": "Universitatea Tehnică a Moldovei",
+                "subject": "Tehnologii informaționale"
+            },
+            "ceef": {
+                "name": "Centrul de Excelență în Economie și Finanțe",
+                "subject": "Administrarea aplicațiilor web"
+            }
+        },
+        "stack": "Stack",
+        "areas": {
+            "frontend": "Frontend",
+            "scenes": "3D și animație",
+            "mobile": "Aplicații mobile",
+            "also": "Altele"
+        },
+        "languages": "Limbi",
+        "languages_value": "Română, rusă, engleză"
     },
     "stack": {
         "title": "Abilități & Tehnologii",

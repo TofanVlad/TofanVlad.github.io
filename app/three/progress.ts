@@ -8,13 +8,16 @@ export const scrollProgress = {
   cart: 0,
   atv: 0,
   more: 0,
+  experience: 0,
   contacts: 0,
 }
 
-/** Place in the list of shapes: globe, sea, the models, sea again, sky. */
+/** Place in the list of shapes: globe, sea, the models, sea again, tunnel, sky. */
 export const SEA = 1
 export const FIRST_MODEL = 2
 export const SECOND_SEA = FIRST_MODEL + modelNames.length
+export const TUNNEL = SECOND_SEA + 1
+export const SKY = TUNNEL + 1
 
 export interface SceneState {
   /** 0 is the first shape, 0.5 is halfway to the second */
@@ -25,7 +28,9 @@ export interface SceneState {
 }
 
 export function sceneStateAt(progress: typeof scrollProgress, reducedMotion: boolean): SceneState {
-  const shape = progress.about + progress.onedev + progress.cart + progress.atv + progress.more + progress.contacts
+  // Every change goes one shape further. Named one by one, because GSAP keeps a property of its own on this object.
+  const { about, onedev, cart, atv, more, experience, contacts } = progress
+  const shape = about + onedev + cart + atv + more + experience + contacts
   const nearest = Math.round(shape)
   const settled = Math.max(0, 1 - 4 * Math.abs(shape - nearest))
 

@@ -6,7 +6,8 @@
         "contacts": "Contacts",
         "menu": "Menu",
         "work": "3D",
-        "game": "Play"
+        "game": "Play",
+        "experience": "Experience"
     },
     "header": {
         "based": "BASED IN MOLDOVA",
@@ -126,6 +127,34 @@
             "wrong": "wrong flag",
             "mine": "mine"
         }
+    },
+    "experience": {
+        "title": "Experience",
+        "role": "Frontend developer",
+        "jobs": {
+            "triseidon": "Responsive, modular websites for clients, and custom animated 3D scenes made with Three.js and Blender.",
+            "tweenyone": "Whole pages built to each client's requests, made to work on every screen size."
+        },
+        "education": "Education",
+        "schools": {
+            "utm": {
+                "name": "Technical University of Moldova",
+                "subject": "Information Technology"
+            },
+            "ceef": {
+                "name": "Center of Excellence in Economics and Finance",
+                "subject": "Administration of Web Applications"
+            }
+        },
+        "stack": "Stack",
+        "areas": {
+            "frontend": "Frontend",
+            "scenes": "3D and animation",
+            "mobile": "Mobile apps",
+            "also": "Also"
+        },
+        "languages": "Languages",
+        "languages_value": "Romanian, Russian, English"
     },
     "stack": {
         "title": "Skills & Tehnologies",
