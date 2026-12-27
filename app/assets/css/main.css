@@ -36,13 +36,27 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     background-color: var(--color-ink);
     color: white;
     overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  /* Projects unfold in place. Browsers that can't animate to auto height just open them. */
+  .project::details-content {
+    height: 0;
+    overflow-y: clip;
+    transition: height 0.5s ease, content-visibility 0.5s allow-discrete;
+  }
+
+  .project[open]::details-content {
+    height: auto;
   }
 }

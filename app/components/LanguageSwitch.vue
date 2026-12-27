@@ -3,7 +3,7 @@ const { locale, locales } = useI18n()
 </script>
 
 <template>
-  <div class="relative flex h-max bg-ink/75 outline-1 outline-white">
+  <div class="relative flex h-max outline-1 outline-white">
     <SwitchLocalePathLink
       v-for="{ code, name } in locales"
       :key="code"

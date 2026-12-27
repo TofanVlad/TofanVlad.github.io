@@ -14,9 +14,15 @@
         "specialize": "SPECIALIZAT ÎN EXPERIENȚE WEB INTERACTIVE"
     },
     "about": {
-        "title": "DESPRE MINE",
-        "title_desc_1": "Salut, sunt un student din Moldova și am",
-        "title_desc_2": "de ani, și-mi încep călătoria în industria IT. Sunt entuziast și sunt mereu deschis pentru noi experiențe și provocări pentru a-mi perfecționa și avansa abilitățile mele.",
+        "title": "Despre mine",
+        "intro": "Sunt Vlad, am {age} de ani și sunt frontend developer din Moldova. Creez site-uri, aplicații web și scene 3D interactive.",
+        "background": "Lucrez în domeniu din 2023, întâi la TweenyOne, apoi la Triseidon, la site-uri pentru clienți în Vue și Nuxt și la scene 3D făcute cu Blender și Three.js. Acum îmi caut următoarea echipă.",
+        "based": "Locație",
+        "based_value": "Chișinău, Moldova",
+        "studying": "Studii",
+        "studying_value": "Tehnologii informaționale la Universitatea Tehnică a Moldovei, absolvire în 2028",
+        "status": "Status",
+        "status_value": "Disponibil",
         "exp": "EXPERIENȚĂ PROFESIONALĂ",
         "exp_desc": "Lucrând la Tweenyone SRL, am dezvoltat pagini web pentru a satisface cerințele fiecărui client, implementând în același timp un design responsive.",
         "exp_desc2": "LA TRISEIDON SRL, AM IMPLEMENTAT DESIGN RESPONSIV ȘI MODULAR. DE ASEMENEA, AM CREAT SCENE 3D ANIMATE COMPLET PERSONALIZATE UTILIZÂND THREE.JS ȘI BLENDER.",
@@ -27,18 +33,25 @@
         "education_utm_2": "UNIVERSITATEA TEHNICĂ A MOLDOVEI",
         "city": "CHIȘINĂU"
     },
-    "card": {
-        "selected": "Proiectele selectate",
-        "visit": "Vizitează",
-        "year": "Anul",
-        "role": "Rolul",
-        "tehnologies": "Tehnologii"
+    "projects": {
+        "title": "Proiecte selectate",
+        "visit": "Vizitează site-ul",
+        "code": "Vezi codul",
+        "role": "Rol",
+        "technologies": "Tehnologii",
+        "screenshots": "Capturi din {title}",
+        "screenshot": "{title}, captura {number}",
+        "type": {
+            "live": "Live",
+            "source": "Cod sursă",
+            "in-progress": "În lucru"
+        }
     },
     "stack": {
         "title": "Abilități & Tehnologii",
-        "button_show" : "Arată",
-        "button_hide" : "Ascunde",
-        "button" : "Stack"
+        "button_show": "Arată",
+        "button_hide": "Ascunde",
+        "button": "Stack"
     },
     "footer": {
         "title": "HAI SĂ LUCRĂM ÎMPREUNĂ",

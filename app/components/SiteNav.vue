@@ -1,5 +1,19 @@
 <script setup lang="ts">
 const { isOpen, toggle } = useMenu()
+
+// See-through over the hero only: further down, page text would show behind the links
+const isPastHero = ref(false)
+const background = computed(() => isPastHero.value ? 'bg-ink' : 'bg-ink/75')
+
+function onScroll() {
+  isPastHero.value = window.scrollY > window.innerHeight / 2
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
@@ -7,7 +21,8 @@ const { isOpen, toggle } = useMenu()
     class="fixed top-4 left-1/2 z-[999] flex w-full max-w-[1240px] -translate-x-1/2 items-center justify-between gap-8 px-8"
   >
     <div
-      class="relative flex items-center justify-between gap-4 bg-ink/75 px-2 uppercase outline-1 outline-white md:w-[650px] md:px-4"
+      class="relative flex items-center justify-between gap-4 px-2 uppercase outline-1 outline-white transition-colors duration-300 md:w-[650px] md:px-4"
+      :class="background"
     >
       <div class="aspect-square w-[45px] md:w-[75px]">
         <img src="/logo-removebg.png" alt="Tofan Vlad" class="h-full w-full object-contain">
@@ -36,6 +51,6 @@ const { isOpen, toggle } = useMenu()
       </div>
     </div>
 
-    <LanguageSwitch />
+    <LanguageSwitch class="transition-colors duration-300" :class="background" />
   </nav>
 </template>
