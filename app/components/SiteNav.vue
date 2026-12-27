@@ -52,7 +52,7 @@ onUnmounted(() => {
           :key="link.hash"
           :to="{ hash: link.hash }"
           :aria-current="link.hash === currentHash ? 'true' : undefined"
-          class="relative flex h-full items-center text-white/60 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-white hover:text-white hover:after:scale-x-100 aria-[current=true]:text-white aria-[current=true]:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-300"
+          class="relative flex h-full min-w-6 items-center justify-center text-white/60 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-white hover:text-white hover:after:scale-x-100 aria-[current=true]:text-white aria-[current=true]:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-300"
         >
           {{ $t(link.label) }}
         </NuxtLink>

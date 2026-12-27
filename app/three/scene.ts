@@ -1,7 +1,9 @@
 import * as THREE from 'three'
 import { createDots } from './dots'
+import { createGallery } from './gallery'
 import { latLonToPosition, longitudeToAzimuth } from './geo'
-import { sceneStateAt, scrollProgress, type SceneState } from './progress'
+import type { FillUniforms, Model } from './models'
+import { FIRST_MODEL, modelNames, sceneStateAt, scrollProgress, SEA, SECOND_SEA, type SceneState } from './progress'
 import { createSea, createSky } from './shapes'
 
 const BACKGROUND = new THREE.Color(0x0e0e0e)
@@ -9,6 +11,9 @@ const BACKGROUND = new THREE.Color(0x0e0e0e)
 const CAMERA_Z = 14
 const GLOBE_RADIUS = 4
 const GLOBE_SEGMENTS = 96
+// A sphere has a dot at both ends of each row and column
+const DOTS_PER_SIDE = GLOBE_SEGMENTS + 1
+const SHAPE_COUNT = SECOND_SEA + 2
 const STAR_COUNT = 1000
 const STAR_SPREAD = 25
 const MAX_PIXEL_RATIO = 2
@@ -21,6 +26,14 @@ const START_ROTATION = -longitudeToAzimuth(MOLDOVA.longitude) - 40 * (Math.PI / 
 const GLOBE_SPEED = 0.001
 const STARS_SPEED = -0.0001
 const WAVE_SPEED = 0.025
+const SWAY_SPEED = 0.006
+
+/** How far a model turns to each side */
+const SWAY = 35 * (Math.PI / 180)
+/** Frames in which the dots reach a model that finished loading after the page got to it */
+const CATCH_UP_FRAMES = 60
+/** Height of the menu bar, in pixels */
+const MENU_HEIGHT = 64
 
 /** Starts the scene on a canvas and returns a function that tears it down. */
 export function createScene(canvas: HTMLCanvasElement): () => void {
@@ -38,7 +51,8 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     isStale = true
   }))
 
-  const dots = createGlobeDots(loader)
+  const fillUniforms: FillUniforms = { uFillLevel: { value: 0 }, uFillLine: { value: 0 } }
+  const dots = createGlobeDots(loader, fillUniforms.uFillLevel)
   const moldova = createMoldovaDot()
   const stars = createStars(loader)
   scene.add(dots.points, moldova, stars)
@@ -48,11 +62,106 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
   let spin = START_ROTATION
   let previousTime: number | undefined
 
+  // Same place for every model, so one turns into the next where it stands
+  const stand = new THREE.Object3D()
+  let models: Model[] = []
+  let modelsRequest: Promise<void> | undefined
+  let sway = 0
+  // For a model that was late: from 0 to 1 the dots travel to it, from 1 to 2 it may fill
+  let catchUp = 2
+  let isDisposed = false
+
+  async function requestModels() {
+    try {
+      const { loadModels } = await import('./models')
+      const loaded = await loadModels(renderer, scene, fillUniforms, DOTS_PER_SIDE)
+      if (isDisposed) return
+      // Prepares the materials now, so the first model doesn't make the page stutter
+      loaded.forEach(({ object }) => object.visible = true)
+      await renderer.compileAsync(scene, camera)
+      loaded.forEach(({ object }) => object.visible = false)
+
+      loaded.forEach(({ shape }, index) => dots.replaceShape(FIRST_MODEL + index, shape))
+      models = loaded
+      catchUp = 0
+      isStale = true
+    }
+    catch (error) {
+      // Without the models the sea stays behind their texts
+      console.error(error)
+    }
+  }
+
+  // The small scenes reflect the same room as the models
+  const gallery = createGallery(renderer, async () => {
+    await (modelsRequest ??= requestModels())
+
+    return scene.environment
+  })
+
+  function showDots(shape: number) {
+    const isAmongModels = shape > SEA && shape < SECOND_SEA
+    if (isAmongModels && !models.length) {
+      dots.setShape(SEA, FIRST_MODEL, 0)
+    }
+    else if (isAmongModels && catchUp < 1) {
+      dots.setShape(SEA, Math.round(shape), catchUp)
+    }
+    else {
+      const from = Math.min(Math.floor(shape), SHAPE_COUNT - 2)
+      dots.setShape(from, from + 1, shape - from)
+    }
+  }
+
+  function showModel(state: SceneState) {
+    const fill = Math.min(state.fill, catchUp - 1)
+    const shown = fill > 0 ? models[Math.round(state.shape) - FIRST_MODEL] : undefined
+    models.forEach(model => model.object.visible = model === shown)
+
+    stand.rotation.y = Math.sin(sway) * SWAY
+    stand.updateMatrix()
+    dots.uniforms.uModel.value.copy(stand.matrix)
+
+    // Below everything when there is no model
+    fillUniforms.uFillLevel.value = -1000
+    if (!shown) return
+
+    shown.object.position.copy(stand.position)
+    shown.object.rotation.copy(stand.rotation)
+    shown.object.scale.copy(stand.scale)
+
+    const size = stand.scale.y
+    const line = 0.012 * size
+    fillUniforms.uFillLine.value = line
+    // Two line widths past the top, so a full model has no line
+    fillUniforms.uFillLevel.value = stand.position.y
+      + THREE.MathUtils.lerp(shown.bottom * size, shown.top * size + 2 * line, fill)
+  }
+
   function show(state: SceneState) {
-    dots.setShape(state.shape)
+    showDots(state.shape)
+    showModel(state)
     dots.uniforms.uOpacity.value = state.dotsOpacity
     moldova.material.opacity = state.dotsOpacity * Math.max(0, 1 - state.shape * 4)
     shown = state
+  }
+
+  /** Beside the text on a landscape screen, and between the menu bar and the text on a portrait one. */
+  function placeModels() {
+    const { clientWidth: width, clientHeight: height } = canvas
+    const unitsPerPixel = 2 * Math.tan(camera.fov / 2 * (Math.PI / 180)) * camera.position.length() / height
+
+    if (width > height) {
+      stand.position.set(width * 0.2 * unitsPerPixel, -MENU_HEIGHT / 2 * unitsPerPixel, 0)
+      stand.scale.setScalar(Math.min(width * 0.2, (height - MENU_HEIGHT) * 0.38) * unitsPerPixel)
+      return
+    }
+
+    const texts = [...document.querySelectorAll<HTMLElement>('[data-model-text]')]
+    const textTop = Math.min(height, ...texts.map(text => text.offsetTop))
+    const room = textTop - MENU_HEIGHT
+    stand.position.set(0, (height / 2 - MENU_HEIGHT - room / 2) * unitsPerPixel, 0)
+    stand.scale.setScalar(Math.min(width * 0.42, room * 0.45) * unitsPerPixel)
   }
 
   function resize() {
@@ -61,6 +170,8 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
     camera.aspect = width / height
     camera.updateProjectionMatrix()
+
+    placeModels()
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
     renderer.setSize(width, height, false)
     // Resizing clears the canvas. Before the first tick there is nothing to redraw yet.
@@ -73,13 +184,20 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     previousTime = time
 
     const state = sceneStateAt(scrollProgress, reducedMotion.matches)
-    const isUnchanged = state.shape === shown?.shape && state.dotsOpacity === shown.dotsOpacity
+    if (gallery.paint(time / 1000, reducedMotion.matches)) isStale = true
+    const isUnchanged = state.shape === shown?.shape && state.dotsOpacity === shown.dotsOpacity && state.fill === shown.fill
     if (reducedMotion.matches && isUnchanged && !isStale) return
+
+    // Once the page starts scrolling, there is still time before the first model
+    if (state.shape > 0) modelsRequest ??= requestModels()
+    if (models.length) catchUp = reducedMotion.matches ? 2 : Math.min(2, catchUp + frames / CATCH_UP_FRAMES)
 
     if (!reducedMotion.matches) {
       spin = (spin + GLOBE_SPEED * frames) % (Math.PI * 2)
       dots.uniforms.uTime.value = (dots.uniforms.uTime.value + WAVE_SPEED * frames) % (Math.PI * 2)
       stars.rotation.y += STARS_SPEED * frames
+      sway = (sway + SWAY_SPEED * frames) % (Math.PI * 2)
+      models.forEach(({ object, mixer }) => object.visible && mixer.update(frames / 60 / 2))
     }
     dots.uniforms.uSpin.value = spin
     moldova.rotation.y = spin
@@ -91,24 +209,31 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(canvas)
+  // The texts take more or less room when the language changes
+  const textObserver = new ResizeObserver(placeModels)
+  textObserver.observe(document.body)
   // Browsers pause this in hidden tabs
   renderer.setAnimationLoop(tick)
 
   return () => {
+    isDisposed = true
     resizeObserver.disconnect()
+    textObserver.disconnect()
     renderer.setAnimationLoop(null)
+    gallery.dispose()
     scene.traverse((object) => {
-      if (!(object instanceof THREE.Points)) return
+      if (!(object instanceof THREE.Points || object instanceof THREE.Mesh)) return
       object.geometry.dispose()
       object.material.map?.dispose()
       object.material.alphaMap?.dispose()
       object.material.dispose()
     })
+    scene.environment?.dispose()
     renderer.dispose()
   }
 }
 
-function createGlobeDots(loader: THREE.TextureLoader) {
+function createGlobeDots(loader: THREE.TextureLoader, fillLevel: THREE.IUniform<number>) {
   const geometry = new THREE.SphereGeometry(GLOBE_RADIUS, GLOBE_SEGMENTS, GLOBE_SEGMENTS)
   const material = new THREE.PointsMaterial({
     alphaMap: loader.load('/earthspec1k_inverted.jpg'),
@@ -117,13 +242,15 @@ function createGlobeDots(loader: THREE.TextureLoader) {
     size: 0.02,
     opacity: 0.7,
   })
-  // A sphere has a dot at both ends of each row and column
-  const side = GLOBE_SEGMENTS + 1
+  const sea = createSea(DOTS_PER_SIDE, DOTS_PER_SIDE, CAMERA_Z)
 
   return createDots(geometry, material, BACKGROUND, [
-    createSea(side, side, CAMERA_Z),
-    createSky(side * side),
-  ])
+    sea,
+    // The models take their places when they have loaded
+    ...modelNames.map(() => sea),
+    sea,
+    createSky(DOTS_PER_SIDE ** 2),
+  ], fillLevel)
 }
 
 /** A green dot that fades out while Moldova is on the far side of the globe. */

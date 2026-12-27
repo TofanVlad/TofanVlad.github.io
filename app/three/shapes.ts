@@ -1,6 +1,6 @@
 /** What the dots form. Every shape places the same dots, in the same order. */
 export interface Shape {
-  kind: 'globe' | 'sea' | 'sky'
+  kind: 'globe' | 'sea' | 'sky' | 'model'
   positions: ArrayLike<number>
   /** Dot size, relative to the globe's */
   dotSize: number
@@ -51,4 +51,50 @@ export function createSky(count: number): Shape {
   )
 
   return { kind: 'sky', positions, dotSize: 1 }
+}
+
+/**
+ * Dots spread evenly over a surface. They are laid out like the globe's: rings from the top down,
+ * and from left to right within a ring, so they keep their places as one shape turns into another.
+ * @param triangles Corner coordinates, nine numbers for each triangle
+ */
+export function createModelShape(triangles: ArrayLike<number>, columns: number, rings: number): Shape {
+  const triangleCount = triangles.length / 9
+  const areaUpTo = new Float64Array(triangleCount)
+  let area = 0
+  for (let triangle = 0; triangle < triangleCount; triangle++) {
+    // Two sides of the triangle, from its first corner; half their cross product's length is its area
+    const at = triangle * 9
+    const side = (corner: number, axis: number) => triangles[at + corner * 3 + axis]! - triangles[at + axis]!
+    area += Math.hypot(
+      side(1, 1) * side(2, 2) - side(1, 2) * side(2, 1),
+      side(1, 2) * side(2, 0) - side(1, 0) * side(2, 2),
+      side(1, 0) * side(2, 1) - side(1, 1) * side(2, 0),
+    ) / 2
+    areaUpTo[triangle] = area
+  }
+
+  const count = columns * rings
+  const points: [number, number, number][] = []
+  let triangle = 0
+  for (let index = 0; index < count; index++) {
+    // Equal steps through the total area, so no part gets more dots than its size
+    while (triangle < triangleCount - 1 && areaUpTo[triangle]! < area * (index + 0.5) / count) triangle++
+
+    let [u, v] = [Math.random(), Math.random()]
+    if (u + v > 1) [u, v] = [1 - u, 1 - v]
+    const corner = (which: number, axis: number) => triangles[triangle * 9 + which * 3 + axis]!
+    points.push([0, 1, 2].map(axis => (
+      corner(0, axis) * (1 - u - v) + corner(1, axis) * u + corner(2, axis) * v
+    )) as [number, number, number])
+  }
+
+  points.sort((a, b) => b[1] - a[1])
+  const positions = new Float32Array(count * 3)
+  for (let ring = 0; ring < rings; ring++) {
+    const inRing = points.slice(ring * columns, (ring + 1) * columns).sort((a, b) => a[0] - b[0])
+    inRing.forEach((point, column) => positions.set(point, (ring * columns + column) * 3))
+  }
+
+  return { kind: 'model', positions, dotSize: 1.9 }
 }

@@ -1,11 +1,21 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { scrollProgress } from './progress'
+import { modelNames, scrollProgress } from './progress'
 
-/** The scene changes while a section's top moves between these heights: 1 is the bottom of the screen, 0 the top. */
+/**
+ * Each change happens while a section's top moves between two heights on the screen:
+ * 1 is the bottom, 0 the top, and below 0 it is already past the top.
+ */
 const steps = [
-  { section: 'about', from: 1, to: 0.2 },
-  { section: 'contacts', from: 1, to: 0.2 },
+  { change: 'about', section: 'about', from: 1, to: 0.2 },
+  // Dots gather into a model, the model fills with colour, and empties as the next section comes in
+  ...modelNames.flatMap((name, index) => [
+    { change: name, section: `work-${name}`, from: 0.8, to: 0.2 },
+    { change: `${name}Fill`, section: `work-${name}`, from: 0.1, to: -0.4 },
+    { change: `${name}Clear`, section: `work-${modelNames[index + 1] ?? 'more'}`, from: 1.1, to: 0.8 },
+  ] as const),
+  { change: 'more', section: 'work-more', from: 0.8, to: 0.2 },
+  { change: 'contacts', section: 'contacts', from: 1, to: 0.2 },
 ] as const
 
 /**
@@ -16,11 +26,11 @@ export function followScroll() {
   gsap.registerPlugin(ScrollTrigger)
 
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const tweens = steps.map(({ section, from, to }) => gsap.fromTo(
+  const tweens = steps.map(({ change, section, from, to }) => gsap.fromTo(
     scrollProgress,
-    { [section]: 0 },
+    { [change]: 0 },
     {
-      [section]: 1,
+      [change]: 1,
       ease: 'none',
       scrollTrigger: {
         start: () => scrollWhenTopIsAt(section, from),

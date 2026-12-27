@@ -4,7 +4,8 @@
         "projects": "Proiecte",
         "about": "Despre",
         "contacts": "Contacte",
-        "menu": "Meniu"
+        "menu": "Meniu",
+        "work": "3D"
     },
     "header": {
         "based": "SITUAT ÎN MOLDOVA",
@@ -50,6 +51,47 @@
         "less": "Apasă pentru a restrânge",
         "previous": "Captura precedentă",
         "next": "Captura următoare"
+    },
+    "work": {
+        "title": "Lucrări 3D",
+        "type": "Tip",
+        "tools": "Realizat cu",
+        "triangles": "Triunghiuri",
+        "client": "Lucrare pentru client",
+        "logo": "Logo de companie",
+        "models": {
+            "onedev": {
+                "title": "Logo OneDev",
+                "description": "Un logo plat transformat în metal lustruit, care prinde lumina când se mișcă."
+            },
+            "cart": {
+                "title": "Căruță cu coviltir",
+                "description": "Am modelat-o în Blender, până la spițele roților și colțarele metalice, și i-am construit scena în Three.js."
+            },
+            "atv": {
+                "title": "ATV",
+                "description": "Modelat în Blender din 25 de piese, cu profil pe anvelope, arcuri la suspensie și roți care se învârt."
+            }
+        },
+        "more": "Alte scene",
+        "scenes": {
+            "horse": {
+                "title": "Cal",
+                "description": "Lucrare pentru client. Scena și shaderele sunt ale mele, calul este un model gata făcut."
+            },
+            "boat": {
+                "title": "Barcă",
+                "description": "Lucrare pentru client. Apa, nisipul și mișcarea sunt ale mele, barca este un model gata făcut."
+            },
+            "coins": {
+                "title": "Monede",
+                "description": "Opt monede care se deschid în evantai cât timp cercul lor se rotește."
+            },
+            "foliage": {
+                "title": "Shadere",
+                "description": "Frunze în patru tonuri plate care urmăresc lumina, ca într-un desen."
+            }
+        }
     },
     "stack": {
         "title": "Abilități & Tehnologii",

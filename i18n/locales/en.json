@@ -4,7 +4,8 @@
         "projects": "Projects",
         "about": "About",
         "contacts": "Contacts",
-        "menu": "Menu"
+        "menu": "Menu",
+        "work": "3D"
     },
     "header": {
         "based": "BASED IN MOLDOVA",
@@ -50,6 +51,47 @@
         "less": "Click to view less",
         "previous": "Previous screenshot",
         "next": "Next screenshot"
+    },
+    "work": {
+        "title": "3D work",
+        "type": "Type",
+        "tools": "Made with",
+        "triangles": "Triangles",
+        "client": "Client work",
+        "logo": "Company logo",
+        "models": {
+            "onedev": {
+                "title": "OneDev logo",
+                "description": "A flat logo turned into polished metal that catches the light as it moves."
+            },
+            "cart": {
+                "title": "Covered cart",
+                "description": "I modelled it in Blender, down to the wheel spokes and the metal brackets, and built its scene in Three.js."
+            },
+            "atv": {
+                "title": "ATV",
+                "description": "Modelled in Blender from 25 parts, with tread on the tyres, springs in the suspension and wheels that turn."
+            }
+        },
+        "more": "More scenes",
+        "scenes": {
+            "horse": {
+                "title": "Horse",
+                "description": "Client work. Scene and shaders by me, the horse is a ready-made model."
+            },
+            "boat": {
+                "title": "Boat",
+                "description": "Client work. Water, sand and motion by me, the boat is a ready-made model."
+            },
+            "coins": {
+                "title": "Coins",
+                "description": "Eight coins that fan out while their ring turns."
+            },
+            "foliage": {
+                "title": "Shaders",
+                "description": "Leaves in four flat tones that follow the light, like a drawing."
+            }
+        }
     },
     "stack": {
         "title": "Skills & Tehnologies",

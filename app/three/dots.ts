@@ -8,13 +8,17 @@ const STAGGER = 1
  * Turns the globe's points into dots that travel between shapes on the graphics card.
  * The globe itself is the first shape.
  */
-export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMaterial, background: THREE.Color, otherShapes: Shape[]) {
+export function createDots(
+  globe: THREE.SphereGeometry,
+  material: THREE.PointsMaterial,
+  background: THREE.Color,
+  otherShapes: Shape[],
+  fillLevel: THREE.IUniform<number>,
+) {
   const count = globe.attributes.position!.count
   const shapes: Shape[] = [{ kind: 'globe', positions: globe.attributes.position!.array, dotSize: 1 }, ...otherShapes]
-  const attributes = shapes.map(({ positions }) => new THREE.BufferAttribute(Float32Array.from(positions), 3))
-  const styles = shapes.map(({ kind, dotSize }) => (
-    new THREE.Vector4(Number(kind === 'globe'), Number(kind === 'sea'), Number(kind === 'sky'), dotSize)
-  ))
+  const attributes = shapes.map(attributeOf)
+  const styles = shapes.map(styleOf)
 
   const uniforms = {
     uMorph: { value: 0 },
@@ -22,6 +26,9 @@ export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMa
     uTime: { value: 0 },
     uOpacity: { value: 1 },
     uBackground: { value: background },
+    // Where the models stand
+    uModel: { value: new THREE.Matrix4() },
+    uFillLevel: fillLevel,
     uFrom: { value: styles[0]! },
     uTo: { value: styles[1]! },
   }
@@ -43,7 +50,9 @@ export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMa
         uniform float uMorph;
         uniform float uSpin;
         uniform float uTime;
-        // x, y, z: 1 for the globe, the sea or the sky; w: dot size
+        uniform mat4 uModel;
+        uniform float uFillLevel;
+        // x, y, z: 1 for the globe, the sea or the sky, all 0 for a model; w: dot size
         uniform vec4 uFrom;
         uniform vec4 uTo;
         varying float vGlobe;
@@ -68,8 +77,14 @@ export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMa
             // Only the crests catch the light
             return vec4( point, mix( 0.06, 0.9, smoothstep( -0.3, 1.0, swell ) ) );
           }
-          // A few bright stars among many faint ones
-          return vec4( point, mix( 0.04, 1.0, pow( aRandom, 6.0 ) ) );
+          if ( style.z > 0.5 ) {
+            // A few bright stars among many faint ones
+            return vec4( point, mix( 0.04, 1.0, pow( aRandom, 6.0 ) ) );
+          }
+          vec3 placed = ( uModel * vec4( point, 1.0 ) ).xyz;
+          // The far side is darker, so the near side reads as solid
+          float depth = ( placed.z - uModel[ 3 ].z ) / length( uModel[ 0 ].xyz );
+          return vec4( placed, mix( 0.12, 1.0, smoothstep( -0.6, 0.3, depth ) ) );
         }
 
         void main() {`)
@@ -79,7 +94,9 @@ export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMa
         vec4 placed = mix( place( aFrom, uFrom ), place( aTo, uTo ), travel );
         transformed = placed.xyz;
         vLight = placed.w;
-        vGlobe = style.x;`)
+        vGlobe = style.x;
+        // The model's own surface takes over below the fill level; behind the camera a dot isn't drawn
+        if ( transformed.y < uFillLevel ) transformed = cameraPosition + vec3( 0.0, 0.0, 100.0 );`)
       .replace('gl_PointSize = size;', 'gl_PointSize = size * style.w * ( 1.0 + style.z * pow( aRandom, 12.0 ) );')
     shader.fragmentShader = shader.fragmentShader
       .replace('void main() {', `
@@ -98,16 +115,28 @@ export function createDots(globe: THREE.SphereGeometry, material: THREE.PointsMa
   // The shapes are larger than the globe that three.js would measure
   points.frustumCulled = false
 
-  function setShape(shape: number) {
-    const from = Math.min(Math.floor(shape), shapes.length - 2)
-
+  /** Shows the dots on their way from one shape to another. */
+  function setShape(from: number, to: number, morph: number) {
     globe.setAttribute('aFrom', attributes[from]!)
-    globe.setAttribute('aTo', attributes[from + 1]!)
+    globe.setAttribute('aTo', attributes[to]!)
     uniforms.uFrom.value = styles[from]!
-    uniforms.uTo.value = styles[from + 1]!
-    uniforms.uMorph.value = shape - from
+    uniforms.uTo.value = styles[to]!
+    uniforms.uMorph.value = morph
   }
-  setShape(0)
+  setShape(0, 1, 0)
 
-  return { points, uniforms, setShape }
+  function replaceShape(index: number, shape: Shape) {
+    attributes[index] = attributeOf(shape)
+    styles[index] = styleOf(shape)
+  }
+
+  return { points, uniforms, setShape, replaceShape }
+}
+
+function attributeOf({ positions }: Shape) {
+  return new THREE.BufferAttribute(Float32Array.from(positions), 3)
+}
+
+function styleOf({ kind, dotSize }: Shape) {
+  return new THREE.Vector4(Number(kind === 'globe'), Number(kind === 'sea'), Number(kind === 'sky'), dotSize)
 }
