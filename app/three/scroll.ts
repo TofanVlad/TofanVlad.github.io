@@ -5,10 +5,7 @@ import { scrollProgress } from './progress'
 /** The scene changes while a section's top moves between these heights: 1 is the bottom of the screen, 0 the top. */
 const steps = [
   { section: 'about', from: 1, to: 0.2 },
-  // Later than About, because the end of About is still being read
-  { section: 'projects', from: 0.7, to: 0.1 },
-  // Only once the last project has nearly left the screen
-  { section: 'contacts', from: 0.35, to: 0.05 },
+  { section: 'contacts', from: 1, to: 0.2 },
 ] as const
 
 /**

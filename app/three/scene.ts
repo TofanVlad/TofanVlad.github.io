@@ -52,7 +52,6 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     dots.setShape(state.shape)
     dots.uniforms.uOpacity.value = state.dotsOpacity
     moldova.material.opacity = state.dotsOpacity * Math.max(0, 1 - state.shape * 4)
-    stars.material.opacity = state.starsOpacity
     shown = state
   }
 
@@ -74,12 +73,8 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     previousTime = time
 
     const state = sceneStateAt(scrollProgress, reducedMotion.matches)
-    const isHidden = !state.starsOpacity && shown?.starsOpacity === 0
-    const isStill = reducedMotion.matches && !isStale
-      && state.shape === shown?.shape
-      && state.dotsOpacity === shown.dotsOpacity
-      && state.starsOpacity === shown.starsOpacity
-    if (isHidden || isStill) return
+    const isUnchanged = state.shape === shown?.shape && state.dotsOpacity === shown.dotsOpacity
+    if (reducedMotion.matches && isUnchanged && !isStale) return
 
     if (!reducedMotion.matches) {
       spin = (spin + GLOBE_SPEED * frames) % (Math.PI * 2)
