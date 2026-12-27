@@ -19,6 +19,7 @@ export function createDots(
   const shapes: Shape[] = [{ kind: 'globe', positions: globe.attributes.position!.array, dotSize: 1 }, ...otherShapes]
   const attributes = shapes.map(attributeOf)
   const styles = shapes.map(styleOf)
+  const stands = shapes.map(() => new THREE.Matrix4())
 
   const uniforms = {
     uMorph: { value: 0 },
@@ -26,8 +27,9 @@ export function createDots(
     uTime: { value: 0 },
     uOpacity: { value: 1 },
     uBackground: { value: background },
-    // Where the models stand
-    uModel: { value: new THREE.Matrix4() },
+    // Where the models of the two shapes stand
+    uFromStand: { value: new THREE.Matrix4() },
+    uToStand: { value: new THREE.Matrix4() },
     uFillLevel: fillLevel,
     uFrom: { value: styles[0]! },
     uTo: { value: styles[1]! },
@@ -50,7 +52,8 @@ export function createDots(
         uniform float uMorph;
         uniform float uSpin;
         uniform float uTime;
-        uniform mat4 uModel;
+        uniform mat4 uFromStand;
+        uniform mat4 uToStand;
         uniform float uFillLevel;
         // x, y, z: 1 for the globe, the sea or the sky, all 0 for a model; w: dot size
         uniform vec4 uFrom;
@@ -59,7 +62,7 @@ export function createDots(
         varying float vLight;
 
         // Where a dot is right now, and in w how bright it is
-        vec4 place( vec3 point, vec4 style ) {
+        vec4 place( vec3 point, vec4 style, mat4 stand ) {
           if ( style.x > 0.5 ) {
             float angle = uSpin;
             point.xz = vec2(
@@ -81,9 +84,9 @@ export function createDots(
             // A few bright stars among many faint ones
             return vec4( point, mix( 0.04, 1.0, pow( aRandom, 6.0 ) ) );
           }
-          vec3 placed = ( uModel * vec4( point, 1.0 ) ).xyz;
+          vec3 placed = ( stand * vec4( point, 1.0 ) ).xyz;
           // The far side is darker, so the near side reads as solid
-          float depth = ( placed.z - uModel[ 3 ].z ) / length( uModel[ 0 ].xyz );
+          float depth = ( placed.z - stand[ 3 ].z ) / length( stand[ 0 ].xyz );
           return vec4( placed, mix( 0.12, 1.0, smoothstep( -0.6, 0.3, depth ) ) );
         }
 
@@ -91,12 +94,13 @@ export function createDots(
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         float travel = smoothstep( 0.0, 1.0, uMorph * ( 1.0 + float( ${STAGGER} ) ) - aDelay * float( ${STAGGER} ) );
         vec4 style = mix( uFrom, uTo, travel );
-        vec4 placed = mix( place( aFrom, uFrom ), place( aTo, uTo ), travel );
+        vec4 placed = mix( place( aFrom, uFrom, uFromStand ), place( aTo, uTo, uToStand ), travel );
         transformed = placed.xyz;
         vLight = placed.w;
         vGlobe = style.x;
-        // The model's own surface takes over below the fill level; behind the camera a dot isn't drawn
-        if ( transformed.y < uFillLevel ) transformed = cameraPosition + vec3( 0.0, 0.0, 100.0 );`)
+        // The model's own surface replaces the dots that rest on it below the fill level; behind the camera a dot isn't drawn
+        bool isResting = travel < 0.001 || travel > 0.999;
+        if ( isResting && transformed.y < uFillLevel ) transformed = cameraPosition + vec3( 0.0, 0.0, 100.0 );`)
       .replace('gl_PointSize = size;', 'gl_PointSize = size * style.w * ( 1.0 + style.z * pow( aRandom, 12.0 ) );')
     shader.fragmentShader = shader.fragmentShader
       .replace('void main() {', `
@@ -121,13 +125,17 @@ export function createDots(
     globe.setAttribute('aTo', attributes[to]!)
     uniforms.uFrom.value = styles[from]!
     uniforms.uTo.value = styles[to]!
+    uniforms.uFromStand.value = stands[from]!
+    uniforms.uToStand.value = stands[to]!
     uniforms.uMorph.value = morph
   }
   setShape(0, 1, 0)
 
-  function replaceShape(index: number, shape: Shape) {
+  /** @param stand Where the shape stands; the dots follow when it changes */
+  function replaceShape(index: number, shape: Shape, stand: THREE.Matrix4) {
     attributes[index] = attributeOf(shape)
     styles[index] = styleOf(shape)
+    stands[index] = stand
   }
 
   return { points, uniforms, setShape, replaceShape }

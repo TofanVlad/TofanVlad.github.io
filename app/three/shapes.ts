@@ -53,48 +53,83 @@ export function createSky(count: number): Shape {
   return { kind: 'sky', positions, dotSize: 1 }
 }
 
+/** Part of the dots that follow a model's edges, so it reads like a wireframe */
+const EDGE_SHARE = 0.5
+
 /**
- * Dots spread evenly over a surface. They are laid out like the globe's: rings from the top down,
+ * Dots along a model's edges and over its surface. They are laid out like the globe's: rings from the top down,
  * and from left to right within a ring, so they keep their places as one shape turns into another.
  * @param triangles Corner coordinates, nine numbers for each triangle
+ * @param edges Coordinates of both ends, six numbers for each edge
  */
-export function createModelShape(triangles: ArrayLike<number>, columns: number, rings: number): Shape {
-  const triangleCount = triangles.length / 9
-  const areaUpTo = new Float64Array(triangleCount)
-  let area = 0
-  for (let triangle = 0; triangle < triangleCount; triangle++) {
-    // Two sides of the triangle, from its first corner; half their cross product's length is its area
-    const at = triangle * 9
-    const side = (corner: number, axis: number) => triangles[at + corner * 3 + axis]! - triangles[at + axis]!
-    area += Math.hypot(
-      side(1, 1) * side(2, 2) - side(1, 2) * side(2, 1),
-      side(1, 2) * side(2, 0) - side(1, 0) * side(2, 2),
-      side(1, 0) * side(2, 1) - side(1, 1) * side(2, 0),
-    ) / 2
-    areaUpTo[triangle] = area
-  }
-
+export function createModelShape(
+  triangles: ArrayLike<number>,
+  edges: ArrayLike<number>,
+  columns: number,
+  rings: number,
+): Shape {
   const count = columns * rings
-  const points: [number, number, number][] = []
-  let triangle = 0
-  for (let index = 0; index < count; index++) {
-    // Equal steps through the total area, so no part gets more dots than its size
-    while (triangle < triangleCount - 1 && areaUpTo[triangle]! < area * (index + 0.5) / count) triangle++
+  const edgeDots = edges.length ? Math.round(count * EDGE_SHARE) : 0
 
-    let [u, v] = [Math.random(), Math.random()]
-    if (u + v > 1) [u, v] = [1 - u, 1 - v]
-    const corner = (which: number, axis: number) => triangles[triangle * 9 + which * 3 + axis]!
-    points.push([0, 1, 2].map(axis => (
-      corner(0, axis) * (1 - u - v) + corner(1, axis) * u + corner(2, axis) * v
-    )) as [number, number, number])
-  }
+  const points = [
+    ...spreadDots(edgeDots, edges, 2, ([start, end], along) => axes.map(axis => (
+      start![axis]! + (end![axis]! - start![axis]!) * along
+    ))),
+    ...spreadDots(count - edgeDots, triangles, 3, ([a, b, c]) => {
+      let [u, v] = [Math.random(), Math.random()]
+      if (u + v > 1) [u, v] = [1 - u, 1 - v]
 
-  points.sort((a, b) => b[1] - a[1])
+      return axes.map(axis => a![axis]! * (1 - u - v) + b![axis]! * u + c![axis]! * v)
+    }),
+  ]
+
+  points.sort((a, b) => b[1]! - a[1]!)
   const positions = new Float32Array(count * 3)
   for (let ring = 0; ring < rings; ring++) {
-    const inRing = points.slice(ring * columns, (ring + 1) * columns).sort((a, b) => a[0] - b[0])
+    const inRing = points.slice(ring * columns, (ring + 1) * columns).sort((a, b) => a[0]! - b[0]!)
     inRing.forEach((point, column) => positions.set(point, (ring * columns + column) * 3))
   }
 
   return { kind: 'model', positions, dotSize: 1.9 }
+}
+
+const axes = [0, 1, 2]
+
+/**
+ * Takes equal steps through the total length or area of the pieces, so none gets more dots than its size.
+ * @param coordinates The pieces' corners, one after another
+ * @param corners 2 for edges, 3 for triangles
+ * @param place Puts a dot on a piece; `along` is how far through the piece the step ended, from 0 to 1
+ */
+function spreadDots(
+  count: number,
+  coordinates: ArrayLike<number>,
+  corners: 2 | 3,
+  place: (piece: number[][], along: number) => number[],
+): number[][] {
+  const pieceAt = (index: number) => Array.from({ length: corners }, (_, corner) => (
+    axes.map(axis => coordinates[(index * corners + corner) * 3 + axis]!)
+  ))
+  const sizes = Float64Array.from({ length: coordinates.length / 3 / corners }, (_, index) => sizeOf(pieceAt(index)))
+  const total = sizes.reduce((sum, size) => sum + size, 0)
+
+  let index = 0
+  let before = 0
+
+  return Array.from({ length: count }, (_, dot) => {
+    const target = total * (dot + 0.5) / count
+    while (index < sizes.length - 1 && before + sizes[index]! < target) before += sizes[index++]!
+
+    return place(pieceAt(index), Math.min(1, (target - before) / sizes[index]!))
+  })
+}
+
+/** Length of an edge, or area of a triangle. */
+function sizeOf([a, b, c]: number[][]) {
+  const [x1, y1, z1] = axes.map(axis => b![axis]! - a![axis]!) as [number, number, number]
+  if (!c) return Math.hypot(x1, y1, z1)
+
+  // Half the length of two sides' cross product
+  const [x2, y2, z2] = axes.map(axis => c[axis]! - a![axis]!) as [number, number, number]
+  return Math.hypot(y1 * z2 - z1 * y2, z1 * x2 - x1 * z2, x1 * y2 - y1 * x2) / 2
 }

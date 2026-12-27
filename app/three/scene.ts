@@ -28,12 +28,12 @@ const STARS_SPEED = -0.0001
 const WAVE_SPEED = 0.025
 const SWAY_SPEED = 0.006
 
+/** Frames in which a model fills with colour, or loses it */
+const FILL_FRAMES = 50
 /** How far a model turns to each side */
 const SWAY = 35 * (Math.PI / 180)
 /** Frames in which the dots reach a model that finished loading after the page got to it */
 const CATCH_UP_FRAMES = 60
-/** Height of the menu bar, in pixels */
-const MENU_HEIGHT = 64
 
 /** Starts the scene on a canvas and returns a function that tears it down. */
 export function createScene(canvas: HTMLCanvasElement): () => void {
@@ -51,24 +51,30 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     isStale = true
   }))
 
-  const fillUniforms: FillUniforms = { uFillLevel: { value: 0 }, uFillLine: { value: 0 } }
+  const fillUniforms: FillUniforms = {
+    uFillLevel: { value: 0 },
+    uFillLine: { value: 0 },
+    uBodyOpacity: { value: 0 },
+    uBackground: { value: BACKGROUND },
+  }
   const dots = createGlobeDots(loader, fillUniforms.uFillLevel)
   const moldova = createMoldovaDot()
   const stars = createStars(loader)
   scene.add(dots.points, moldova, stars)
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  let shown: SceneState | undefined
+  const noHover = window.matchMedia('(hover: none)')
+  let shown: SceneState & { fill: number } | undefined
   let spin = START_ROTATION
   let previousTime: number | undefined
 
-  // Same place for every model, so one turns into the next where it stands
-  const stand = new THREE.Object3D()
   let models: Model[] = []
   let modelsRequest: Promise<void> | undefined
   let sway = 0
-  // For a model that was late: from 0 to 1 the dots travel to it, from 1 to 2 it may fill
-  let catchUp = 2
+  /** How much of the nearest model has its real surface and colours, from the bottom up */
+  let fill = 0
+  /** How far the dots are on their way to a model that was late */
+  let catchUp = 1
   let isDisposed = false
 
   async function requestModels() {
@@ -81,7 +87,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
       await renderer.compileAsync(scene, camera)
       loaded.forEach(({ object }) => object.visible = false)
 
-      loaded.forEach(({ shape }, index) => dots.replaceShape(FIRST_MODEL + index, shape))
+      loaded.forEach(({ shape, object }, index) => dots.replaceShape(FIRST_MODEL + index, shape, object.matrix))
       models = loaded
       catchUp = 0
       isStale = true
@@ -113,29 +119,52 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     }
   }
 
+  /** Every model stands on its own stage in the page, and scrolls with it. */
+  function placeModels() {
+    const { width, height } = canvas.getBoundingClientRect()
+    const unitsPerPixel = 2 * Math.tan(camera.fov / 2 * (Math.PI / 180)) * camera.position.length() / height
+
+    models.forEach(({ object }, index) => {
+      const stage = stageOf(index)?.getBoundingClientRect()
+      if (!stage) return
+
+      const position = new THREE.Vector3(
+        stage.left + stage.width / 2 - width / 2,
+        height / 2 - stage.top - stage.height / 2,
+      ).multiplyScalar(unitsPerPixel).applyQuaternion(camera.quaternion)
+      if (!position.equals(object.position)) isStale = true
+
+      object.position.copy(position)
+      object.rotation.y = Math.sin(sway) * SWAY
+      object.scale.setScalar(stage.width * 0.45 * unitsPerPixel)
+    })
+  }
+
+  /** The nearest model has colour while the mouse is over it. Without a mouse, that is while it is well on the screen. */
+  function isColourWanted(state: SceneState) {
+    const stage = stageOf(Math.round(state.shape) - FIRST_MODEL)
+    if (!stage) return false
+    if (!noHover.matches) return stage.matches(':hover')
+
+    const { top, height } = stage.getBoundingClientRect()
+    return top + height / 2 < canvas.clientHeight * 0.6
+  }
+
   function showModel(state: SceneState) {
-    const fill = Math.min(state.fill, catchUp - 1)
-    const shown = fill > 0 ? models[Math.round(state.shape) - FIRST_MODEL] : undefined
+    const shown = state.settled > 0 ? models[Math.round(state.shape) - FIRST_MODEL] : undefined
     models.forEach(model => model.object.visible = model === shown)
 
-    stand.rotation.y = Math.sin(sway) * SWAY
-    stand.updateMatrix()
-    dots.uniforms.uModel.value.copy(stand.matrix)
-
-    // Below everything when there is no model
+    fillUniforms.uBodyOpacity.value = state.settled
+    // Below everything when there is no colour
     fillUniforms.uFillLevel.value = -1000
-    if (!shown) return
+    if (!shown || !fill) return
 
-    shown.object.position.copy(stand.position)
-    shown.object.rotation.copy(stand.rotation)
-    shown.object.scale.copy(stand.scale)
-
-    const size = stand.scale.y
+    const { position, scale: { y: size } } = shown.object
     const line = 0.012 * size
     fillUniforms.uFillLine.value = line
     // Two line widths past the top, so a full model has no line
-    fillUniforms.uFillLevel.value = stand.position.y
-      + THREE.MathUtils.lerp(shown.bottom * size, shown.top * size + 2 * line, fill)
+    fillUniforms.uFillLevel.value = position.y
+      + THREE.MathUtils.lerp(shown.bottom * size, shown.top * size + 2 * line, THREE.MathUtils.smoothstep(fill, 0, 1))
   }
 
   function show(state: SceneState) {
@@ -143,25 +172,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     showModel(state)
     dots.uniforms.uOpacity.value = state.dotsOpacity
     moldova.material.opacity = state.dotsOpacity * Math.max(0, 1 - state.shape * 4)
-    shown = state
-  }
-
-  /** Beside the text on a landscape screen, and between the menu bar and the text on a portrait one. */
-  function placeModels() {
-    const { clientWidth: width, clientHeight: height } = canvas
-    const unitsPerPixel = 2 * Math.tan(camera.fov / 2 * (Math.PI / 180)) * camera.position.length() / height
-
-    if (width > height) {
-      stand.position.set(width * 0.2 * unitsPerPixel, -MENU_HEIGHT / 2 * unitsPerPixel, 0)
-      stand.scale.setScalar(Math.min(width * 0.2, (height - MENU_HEIGHT) * 0.38) * unitsPerPixel)
-      return
-    }
-
-    const texts = [...document.querySelectorAll<HTMLElement>('[data-model-text]')]
-    const textTop = Math.min(height, ...texts.map(text => text.offsetTop))
-    const room = textTop - MENU_HEIGHT
-    stand.position.set(0, (height / 2 - MENU_HEIGHT - room / 2) * unitsPerPixel, 0)
-    stand.scale.setScalar(Math.min(width * 0.42, room * 0.45) * unitsPerPixel)
+    shown = { ...state, fill }
   }
 
   function resize() {
@@ -183,21 +194,25 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     const frames = Math.min((time - (previousTime ?? time)) / (1000 / 60), 6)
     previousTime = time
 
+    if (models.length) catchUp = reducedMotion.matches ? 1 : Math.min(1, catchUp + frames / CATCH_UP_FRAMES)
     const state = sceneStateAt(scrollProgress, reducedMotion.matches)
+    state.settled = Math.min(state.settled, Math.max(0, 1 - 4 * (1 - catchUp)))
     if (gallery.paint(time / 1000, reducedMotion.matches)) isStale = true
-    const isUnchanged = state.shape === shown?.shape && state.dotsOpacity === shown.dotsOpacity && state.fill === shown.fill
+    placeModels()
+    const fillStep = reducedMotion.matches ? 1 : frames / FILL_FRAMES
+    fill = THREE.MathUtils.clamp(fill + (isColourWanted(state) ? fillStep : -fillStep), 0, state.settled)
+
+    const isUnchanged = state.shape === shown?.shape && state.dotsOpacity === shown.dotsOpacity && fill === shown.fill
     if (reducedMotion.matches && isUnchanged && !isStale) return
 
     // Once the page starts scrolling, there is still time before the first model
     if (state.shape > 0) modelsRequest ??= requestModels()
-    if (models.length) catchUp = reducedMotion.matches ? 2 : Math.min(2, catchUp + frames / CATCH_UP_FRAMES)
 
     if (!reducedMotion.matches) {
       spin = (spin + GLOBE_SPEED * frames) % (Math.PI * 2)
       dots.uniforms.uTime.value = (dots.uniforms.uTime.value + WAVE_SPEED * frames) % (Math.PI * 2)
       stars.rotation.y += STARS_SPEED * frames
       sway = (sway + SWAY_SPEED * frames) % (Math.PI * 2)
-      models.forEach(({ object, mixer }) => object.visible && mixer.update(frames / 60 / 2))
     }
     dots.uniforms.uSpin.value = spin
     moldova.rotation.y = spin
@@ -209,20 +224,16 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(canvas)
-  // The texts take more or less room when the language changes
-  const textObserver = new ResizeObserver(placeModels)
-  textObserver.observe(document.body)
   // Browsers pause this in hidden tabs
   renderer.setAnimationLoop(tick)
 
   return () => {
     isDisposed = true
     resizeObserver.disconnect()
-    textObserver.disconnect()
     renderer.setAnimationLoop(null)
     gallery.dispose()
     scene.traverse((object) => {
-      if (!(object instanceof THREE.Points || object instanceof THREE.Mesh)) return
+      if (!(object instanceof THREE.Points || object instanceof THREE.Mesh || object instanceof THREE.LineSegments)) return
       object.geometry.dispose()
       object.material.map?.dispose()
       object.material.alphaMap?.dispose()
@@ -231,6 +242,11 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     scene.environment?.dispose()
     renderer.dispose()
   }
+}
+
+/** The element over which a model is drawn. Looked up each time, because switching language replaces the page. */
+function stageOf(index: number) {
+  return document.getElementById(`stage-${modelNames[index]}`)
 }
 
 function createGlobeDots(loader: THREE.TextureLoader, fillLevel: THREE.IUniform<number>) {
@@ -296,12 +312,17 @@ function createStars(loader: THREE.TextureLoader) {
     () => (Math.random() - 0.5) * STAR_SPREAD,
   )
 
-  return new THREE.Points(
+  const stars = new THREE.Points(
     new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(positions, 3)),
     new THREE.PointsMaterial({
       size: 0.05,
       map: loader.load('/star.png'),
       transparent: true,
+      depthWrite: false,
     }),
   )
+  // Before the models, so no star shows in front of one
+  stars.renderOrder = -1
+
+  return stars
 }

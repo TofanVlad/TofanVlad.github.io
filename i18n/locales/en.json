@@ -59,6 +59,7 @@
         "triangles": "Triangles",
         "client": "Client work",
         "logo": "Company logo",
+        "hover": "Hover to see it in colour",
         "models": {
             "onedev": {
                 "title": "OneDev logo",
@@ -70,14 +71,14 @@
             },
             "atv": {
                 "title": "ATV",
-                "description": "Modelled in Blender from 25 parts, with tread on the tyres, springs in the suspension and wheels that turn."
+                "description": "Modelled in Blender from 25 parts, with tread on the tyres and springs in the suspension."
             }
         },
         "more": "More scenes",
         "scenes": {
             "horse": {
                 "title": "Horse",
-                "description": "Client work. Scene and shaders by me, the horse is a ready-made model."
+                "description": "Client work. Scene and shaders by me, the horse and its animation are ready-made."
             },
             "boat": {
                 "title": "Boat",

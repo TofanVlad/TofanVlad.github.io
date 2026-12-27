@@ -61,24 +61,3 @@
     height: auto;
   }
 }
-
-/* On portrait screens a text that scrolls away crosses the next model, so it fades out on its way */
-@media (orientation: portrait) {
-  @supports (animation-timeline: view()) {
-    .model-stage {
-      view-timeline-name: --model-stage;
-    }
-
-    .model-text {
-      animation: model-text-leaves linear both;
-      animation-timeline: --model-stage;
-      animation-range: exit 5% exit 35%;
-    }
-  }
-}
-
-@keyframes model-text-leaves {
-  to {
-    opacity: 0;
-  }
-}

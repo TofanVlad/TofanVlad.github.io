@@ -59,6 +59,7 @@
         "triangles": "Triunghiuri",
         "client": "Lucrare pentru client",
         "logo": "Logo de companie",
+        "hover": "Treci cu mouse-ul ca să vezi culorile",
         "models": {
             "onedev": {
                 "title": "Logo OneDev",
@@ -70,14 +71,14 @@
             },
             "atv": {
                 "title": "ATV",
-                "description": "Modelat în Blender din 25 de piese, cu profil pe anvelope, arcuri la suspensie și roți care se învârt."
+                "description": "Modelat în Blender din 25 de piese, cu profil pe anvelope și arcuri la suspensie."
             }
         },
         "more": "Alte scene",
         "scenes": {
             "horse": {
                 "title": "Cal",
-                "description": "Lucrare pentru client. Scena și shaderele sunt ale mele, calul este un model gata făcut."
+                "description": "Lucrare pentru client. Scena și shaderele sunt ale mele, calul și animația lui sunt gata făcute."
             },
             "boat": {
                 "title": "Barcă",
