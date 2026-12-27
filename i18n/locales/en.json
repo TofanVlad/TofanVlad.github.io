@@ -77,6 +77,7 @@
             }
         },
         "more": "More scenes",
+        "credit": "Model: {model} by {author}, {license}, modified",
         "scenes": {
             "horse": {
                 "title": "Horse",

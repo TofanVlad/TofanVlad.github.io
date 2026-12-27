@@ -1,0 +1,13 @@
+Two of the 3D models in /models were made by others.
+
+horse.glb
+  "Low poly western horse" by the Natural History Museum of Los Angeles County (NHMLA)
+  https://sketchfab.com/3d-models/low-poly-western-horse-0995712a05a64d5b9b41ba3bda9da63a
+  Licence: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Modified: compressed for the web. The modified file has the same licence.
+
+boat.glb
+  "Low Poly Boat" by eucalyp555
+  https://sketchfab.com/3d-models/low-poly-boat-21df7f234e2e4a139e0b06632083c937
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Modified: green parts made red, compressed for the web.
