@@ -27,6 +27,7 @@ export function followScroll() {
         end: () => scrollWhenTopIsAt(section, to),
         // Seconds to catch up with the scrollbar, which smooths out mouse wheel steps
         scrub: isReduced ? true : 1,
+        onRefresh: isReduced ? undefined : keepCatchingUp,
       },
     },
   ))
@@ -50,6 +51,11 @@ export function followScroll() {
   }
 
   return { measure, stop }
+}
+
+/** Measuring pauses the catching up, and GSAP leaves it paused when the progress stays the same. */
+function keepCatchingUp(trigger: ScrollTrigger) {
+  trigger.getTween().resetTo('totalProgress', trigger.progress)
 }
 
 function scrollWhenTopIsAt(section: string, screenHeight: number) {
