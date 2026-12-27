@@ -20,7 +20,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <section
       v-if="isOpen"
       id="site-menu"
-      class="fixed bottom-0 left-0 z-[100] flex h-[100dvh] w-screen flex-col bg-ink px-4 pt-20 md:hidden"
+      class="fixed bottom-0 left-0 z-[100] flex h-[100dvh] w-screen flex-col bg-ink px-4 pt-20 lg:hidden"
     >
       <p class="mt-20 text-2xl uppercase">
         {{ $t('header.welcome_1') }} <br>

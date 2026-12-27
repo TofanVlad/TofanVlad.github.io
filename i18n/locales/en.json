@@ -5,7 +5,8 @@
         "about": "About",
         "contacts": "Contacts",
         "menu": "Menu",
-        "work": "3D"
+        "work": "3D",
+        "game": "Play"
     },
     "header": {
         "based": "BASED IN MOLDOVA",
@@ -92,6 +93,38 @@
                 "title": "Shaders",
                 "description": "Leaves in four flat tones that follow the light, like a drawing."
             }
+        }
+    },
+    "game": {
+        "title": "Time for a game",
+        "description": "My own version of the classic, first built in 2024 and redrawn for this page. The first square you open is always safe.",
+        "how": {
+            "mouse": "Click to open a square, right-click to flag a mine. Once a number has all its flags, click it to open the squares around it. The arrow keys, Enter and F work too.",
+            "touch": "Tap to open a square. To mark mines, turn on the flag first. Once a number has all its flags, tap it to open the squares around it."
+        },
+        "first": "First version",
+        "source": "View the original code",
+        "left": "Mines left",
+        "time": "Seconds",
+        "restart": "New game",
+        "level": "Level",
+        "levels": {
+            "easy": "Easy",
+            "medium": "Medium",
+            "hard": "Hard"
+        },
+        "flag": "Flag",
+        "won": "All clear in {seconds} s.",
+        "lost": "That was a mine. Try again?",
+        "board": "Minefield, {size} by {size}",
+        "square": {
+            "label": "Row {row}, column {column}: {state}",
+            "closed": "closed",
+            "empty": "empty",
+            "count": "mines nearby: {count}",
+            "flag": "flag",
+            "wrong": "wrong flag",
+            "mine": "mine"
         }
     },
     "stack": {

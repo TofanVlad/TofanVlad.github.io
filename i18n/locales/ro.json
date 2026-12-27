@@ -5,7 +5,8 @@
         "about": "Despre",
         "contacts": "Contacte",
         "menu": "Meniu",
-        "work": "3D"
+        "work": "3D",
+        "game": "Joc"
     },
     "header": {
         "based": "SITUAT ÎN MOLDOVA",
@@ -92,6 +93,38 @@
                 "title": "Shadere",
                 "description": "Frunze în patru tonuri plate care urmăresc lumina, ca într-un desen."
             }
+        }
+    },
+    "game": {
+        "title": "E timpul pentru un joc",
+        "description": "Versiunea mea a jocului clasic, făcută prima dată în 2024 și redesenată pentru această pagină. Primul pătrat deschis este mereu sigur.",
+        "how": {
+            "mouse": "Click pentru a deschide un pătrat, click dreapta pentru a marca o mină. Când un număr are toate steagurile, apasă pe el ca să deschizi pătratele din jur. Merg și săgețile, Enter și F.",
+            "touch": "Atinge un pătrat ca să-l deschizi. Pentru a marca mine, activează întâi steagul. Când un număr are toate steagurile, atinge-l ca să deschizi pătratele din jur."
+        },
+        "first": "Prima versiune",
+        "source": "Vezi codul original",
+        "left": "Mine rămase",
+        "time": "Secunde",
+        "restart": "Joc nou",
+        "level": "Nivel",
+        "levels": {
+            "easy": "Ușor",
+            "medium": "Mediu",
+            "hard": "Greu"
+        },
+        "flag": "Steag",
+        "won": "Câmp curățat în {seconds} s.",
+        "lost": "Aceea era o mină. Mai încerci?",
+        "board": "Câmp de mine, {size} pe {size}",
+        "square": {
+            "label": "Rândul {row}, coloana {column}: {state}",
+            "closed": "închis",
+            "empty": "gol",
+            "count": "mine în jur: {count}",
+            "flag": "steag",
+            "wrong": "steag greșit",
+            "mine": "mină"
         }
     },
     "stack": {

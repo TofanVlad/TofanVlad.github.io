@@ -5,7 +5,7 @@ const { isOpen } = useMenu()
 useHead(() => ({
   title: 'Tofan Vlad - Portfolio',
   ...localeHead.value,
-  bodyAttrs: { class: isOpen.value ? 'max-md:overflow-hidden' : '' },
+  bodyAttrs: { class: isOpen.value ? 'max-lg:overflow-hidden' : '' },
 }))
 </script>
 

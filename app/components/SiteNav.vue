@@ -35,7 +35,7 @@ onUnmounted(() => {
     class="fixed inset-x-0 top-0 z-[999] border-b border-white/25 transition-colors duration-300"
     :class="{ 'bg-ink': isScrolled }"
   >
-    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 text-sm tracking-widest uppercase sm:px-8 md:gap-9">
+    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 text-sm tracking-widest uppercase sm:px-8 lg:gap-9">
       <NuxtLink
         :to="{ hash: '#home' }"
         :aria-current="undefined"
@@ -46,7 +46,7 @@ onUnmounted(() => {
         Tofan Vlad
       </NuxtLink>
 
-      <div class="hidden h-full gap-9 md:flex">
+      <div class="hidden h-full gap-9 lg:flex">
         <NuxtLink
           v-for="link in navLinks"
           :key="link.hash"
@@ -58,11 +58,11 @@ onUnmounted(() => {
         </NuxtLink>
       </div>
 
-      <LanguageSwitch class="md:-mr-2" />
+      <LanguageSwitch class="lg:-mr-2" />
 
       <button
         type="button"
-        class="-mr-4 flex h-full cursor-pointer items-center gap-2 pr-4 pl-1 tracking-widest uppercase md:hidden"
+        class="-mr-4 flex h-full cursor-pointer items-center gap-2 pr-4 pl-1 tracking-widest uppercase lg:hidden"
         :aria-expanded="isOpen"
         aria-controls="site-menu"
         @click="toggle"
