@@ -1,0 +1,15 @@
+{
+  "title": { "en": "FloriGo", "ro": "FloriGo" },
+  "description": {
+    "en": "Marketplace that brings Chișinău's flower shops together in one catalogue, with a mobile app on the way. Made with a friend.",
+    "ro": "Marketplace care adună florăriile din Chișinău într-un singur catalog, cu o aplicație mobilă în pregătire. Realizat împreună cu un prieten."
+  },
+  "year": 2026,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "Nuxt UI", "Tailwind CSS", "Capacitor"],
+  "images": [],
+  "link": "https://florigo.md",
+  "type": "live",
+  "size": "small",
+  "order": 4
+}
