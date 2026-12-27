@@ -1,56 +1,80 @@
 <script setup lang="ts">
-const { isOpen, toggle } = useMenu()
+const { isOpen, toggle, close } = useMenu()
 
-// See-through over the hero only: further down, page text would show behind the links
-const isPastHero = ref(false)
-const background = computed(() => isPastHero.value ? 'bg-ink' : 'bg-ink/75')
+const isScrolled = ref(false)
+const currentHash = ref('#home')
 
-function onScroll() {
-  isPastHero.value = window.scrollY > window.innerHeight / 2
+function update() {
+  isScrolled.value = window.scrollY > 0
+
+  // The section you are in is the last one whose top has passed the middle of the screen
+  const passed = navLinks.filter(({ hash }) => {
+    const section = document.querySelector(hash)
+    return section && section.getBoundingClientRect().top <= window.innerHeight / 2
+  })
+  currentHash.value = passed.at(-1)?.hash ?? '#home'
 }
 
+let resizeObserver: ResizeObserver | undefined
+
 onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('scroll', update, { passive: true })
+  // Runs once right away, then when the page changes height, like when a project opens
+  resizeObserver = new ResizeObserver(update)
+  resizeObserver.observe(document.body)
 })
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
+onUnmounted(() => {
+  window.removeEventListener('scroll', update)
+  resizeObserver?.disconnect()
+})
 </script>
 
 <template>
+  <!-- See-through at the very top only: further down, page text would show behind the links -->
   <nav
-    class="fixed top-4 left-1/2 z-[999] flex w-full max-w-[1240px] -translate-x-1/2 items-center justify-between gap-8 px-8"
+    class="fixed inset-x-0 top-0 z-[999] border-b border-white/25 transition-colors duration-300"
+    :class="{ 'bg-ink': isScrolled }"
   >
-    <div
-      class="relative flex items-center justify-between gap-4 px-2 uppercase outline-1 outline-white transition-colors duration-300 md:w-[650px] md:px-4"
-      :class="background"
-    >
-      <div class="aspect-square w-[45px] md:w-[75px]">
-        <img src="/logo-removebg.png" alt="Tofan Vlad" class="h-full w-full object-contain">
+    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 text-sm tracking-widest uppercase sm:px-8 md:gap-9">
+      <NuxtLink
+        :to="{ hash: '#home' }"
+        :aria-current="undefined"
+        class="mr-auto flex h-full items-center gap-2 text-lg whitespace-nowrap max-[359px]:text-base"
+        @click="close"
+      >
+        <span aria-hidden="true">+</span>
+        Tofan Vlad
+      </NuxtLink>
+
+      <div class="hidden h-full gap-9 md:flex">
+        <NuxtLink
+          v-for="link in navLinks"
+          :key="link.hash"
+          :to="{ hash: link.hash }"
+          :aria-current="link.hash === currentHash ? 'true' : undefined"
+          class="relative flex h-full items-center text-white/60 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-white hover:text-white hover:after:scale-x-100 aria-[current=true]:text-white aria-[current=true]:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-300"
+        >
+          {{ $t(link.label) }}
+        </NuxtLink>
       </div>
 
-      <!-- after:inset-0 makes the whole box, logo included, open the menu -->
+      <LanguageSwitch class="md:-mr-2" />
+
       <button
         type="button"
-        class="cursor-pointer text-lg tracking-widest uppercase after:absolute after:inset-0 md:hidden"
+        class="-mr-4 flex h-full cursor-pointer items-center gap-2 pr-4 pl-1 tracking-widest uppercase md:hidden"
         :aria-expanded="isOpen"
         aria-controls="site-menu"
         @click="toggle"
       >
         {{ $t('nav.menu') }}
+        <!-- The + turns into an x while the menu is open -->
+        <span
+          aria-hidden="true"
+          class="relative size-3 before:absolute before:top-1/2 before:left-0 before:w-full before:border-t before:border-white after:absolute after:top-0 after:left-1/2 after:h-full after:border-l after:border-white motion-safe:transition-transform motion-safe:duration-300"
+          :class="{ 'rotate-45': isOpen }"
+        />
       </button>
-
-      <div class="hidden items-center gap-4 md:flex">
-        <NuxtLink
-          v-for="link in navLinks"
-          :key="link.hash"
-          :to="{ hash: link.hash }"
-          class="relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-0 before:bg-white before:transition-all before:duration-300 hover:before:w-full"
-        >
-          {{ $t(link.label) }}
-        </NuxtLink>
-      </div>
     </div>
-
-    <LanguageSwitch class="transition-colors duration-300" :class="background" />
   </nav>
 </template>

@@ -20,13 +20,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <section
       v-if="isOpen"
       id="site-menu"
-      class="fixed bottom-0 left-0 z-[100] flex h-[100dvh] w-screen flex-col bg-[#090909] px-4 pt-20 md:hidden"
+      class="fixed bottom-0 left-0 z-[100] flex h-[100dvh] w-screen flex-col bg-ink px-4 pt-20 md:hidden"
     >
       <p class="mt-20 text-2xl uppercase">
         {{ $t('header.welcome_1') }} <br>
         {{ $t('header.welcome_2', { year: today.getFullYear() }) }}
       </p>
-      <div class="my-auto flex flex-col divide-y-2 divide-gray-200">
+      <div class="my-auto flex flex-col divide-y divide-white/25">
         <NuxtLink
           v-for="(link, index) in navLinks"
           :key="link.hash"
@@ -38,7 +38,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           <span class="text-xs">0{{ index + 1 }}</span>
         </NuxtLink>
       </div>
-      <hr class="mt-auto border-gray-200">
+      <hr class="mt-auto border-white/25">
       <div class="mb-4 flex items-center justify-between py-2">
         <a href="mailto:tofanvladit@gmail.com">E-MAIL</a>
         <a href="https://www.linkedin.com/in/vlad-tofan-349b70291/">LINKEDIN</a>

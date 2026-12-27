@@ -3,21 +3,18 @@ const { locale, locales } = useI18n()
 </script>
 
 <template>
-  <div class="relative flex h-max outline-1 outline-white">
-    <SwitchLocalePathLink
-      v-for="{ code, name } in locales"
-      :key="code"
-      :locale="code"
-      :hreflang="code"
-      :aria-label="name"
-      :aria-current="code === locale ? 'true' : undefined"
-      class="z-[5] px-2 py-1 font-medium text-black uppercase mix-blend-difference invert"
-    >
-      {{ code }}
-    </SwitchLocalePathLink>
-    <div
-      class="absolute top-0 h-full w-1/2 bg-white transition-all"
-      :class="locale === 'en' ? 'translate-x-0' : 'translate-x-[calc(100%+1px)]'"
-    />
+  <div class="flex h-full items-center">
+    <template v-for="({ code, name }, index) in locales" :key="code">
+      <span v-if="index" aria-hidden="true" class="text-white/40">/</span>
+      <SwitchLocalePathLink
+        :locale="code"
+        :hreflang="code"
+        :aria-label="name"
+        :aria-current="code === locale ? 'true' : undefined"
+        class="flex h-full items-center px-2 text-white/60 uppercase transition-colors duration-300 hover:text-white aria-[current=true]:text-white"
+      >
+        {{ code }}
+      </SwitchLocalePathLink>
+    </template>
   </div>
 </template>

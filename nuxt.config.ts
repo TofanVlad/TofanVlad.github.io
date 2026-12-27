@@ -5,7 +5,17 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   // Nuxt UI brings Tailwind. The site has its own font and only a dark look.
-  app: { head: { htmlAttrs: { class: 'dark' } } },
+  app: {
+    head: {
+      htmlAttrs: { class: 'dark' },
+      link: [
+        // Browsers that can't show the SVG use the .ico
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+    },
+  },
   ui: {
     fonts: false,
     colorMode: false,
