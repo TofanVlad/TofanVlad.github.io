@@ -22,14 +22,6 @@ const gallery = isLarge ? props.project.images.slice(1) : props.project.images
     <summary
       class="cursor-pointer list-none outline-offset-4 focus-visible:outline-1 focus-visible:outline-white [&::-webkit-details-marker]:hidden"
     >
-      <img
-        v-if="isLarge && project.images[0]"
-        :src="project.images[0]"
-        alt=""
-        loading="lazy"
-        class="mt-6 aspect-[16/10] w-full object-cover object-top"
-      >
-
       <div class="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-6 md:grid-cols-[3rem_1fr_auto_auto] md:gap-x-8">
         <span class="hidden text-sm tracking-widest text-white/60 md:block">{{ String(number).padStart(2, '0') }}</span>
         <h3
@@ -52,6 +44,15 @@ const gallery = isLarge ? props.project.images.slice(1) : props.project.images
           class="relative col-start-2 row-span-2 row-start-1 size-6 before:absolute before:top-1/2 before:left-0 before:h-px before:w-full before:bg-white after:absolute after:top-0 after:left-1/2 after:h-full after:w-px after:bg-white group-open:after:scale-y-0 motion-safe:after:transition-transform motion-safe:after:duration-300 md:col-start-auto md:row-span-1 md:row-start-auto"
         />
       </div>
+
+      <!-- Below the name, so it's clear what the picture belongs to and that a click opens the project -->
+      <img
+        v-if="isLarge && project.images[0]"
+        :src="project.images[0]"
+        alt=""
+        loading="lazy"
+        class="mb-8 aspect-[16/10] w-full max-w-2xl border border-white bg-ink object-cover object-top p-2 md:ml-20 md:w-[calc(100%-5rem)]"
+      >
     </summary>
 
     <div class="pb-12">
@@ -83,7 +84,7 @@ const gallery = isLarge ? props.project.images.slice(1) : props.project.images
         role="region"
         tabindex="0"
         :aria-label="$t('projects.screenshots', { title })"
-        class="-mx-4 mt-10 flex gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 [scrollbar-color:rgb(255_255_255/0.4)_transparent] [scrollbar-width:thin] focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white"
+        class="-mx-4 mt-10 flex gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0 md:ml-20 [scrollbar-color:rgb(255_255_255/0.4)_transparent] [scrollbar-width:thin] focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white"
       >
         <img
           v-for="(image, index) in gallery"
@@ -91,7 +92,7 @@ const gallery = isLarge ? props.project.images.slice(1) : props.project.images
           :src="image"
           :alt="$t('projects.screenshot', { title, number: index + 1 })"
           loading="lazy"
-          class="h-[clamp(190px,40vw,480px)] w-auto max-w-none"
+          class="h-[clamp(190px,30vw,320px)] w-auto max-w-none border border-white bg-ink p-2"
         >
       </div>
     </div>
