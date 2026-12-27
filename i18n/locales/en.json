@@ -163,9 +163,14 @@
         "button_hide": "Hide",
         "button": "Stack"
     },
-    "footer": {
-        "title": "LET'S WORK TOGETHER",
-        "connect": "CONNECT ON",
-        "download": "Download CV"
+    "contacts": {
+        "title": "Let's work together",
+        "email": "Email",
+        "phone": "Phone",
+        "telegram": "Telegram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "cv": "Download CV",
+        "photo": "Portrait of Vlad Tofan"
     }
 }

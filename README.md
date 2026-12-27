@@ -14,4 +14,5 @@ npm test
 - `public/models` has web versions of the 3D models, compressed with glTF Transform. Triangle counts shown on the page are in `WorkSection.vue`.
 - `content/projects` has one JSON file per project, editable at `/admin` (Sveltia CMS). Sign in with a GitHub access token, or choose "Work with Local Repository" while developing.
 - `i18n/locales` holds the English and Romanian texts.
-- `src` is the previous Vite site's code for sections that haven't been rebuilt yet.
+- `cv/cv.html` is the source of the CV in `public`. How to turn it into the PDF is written at its top.
+- `src` is the previous Vite site's code. Every section has been rebuilt, so nothing uses it any more.

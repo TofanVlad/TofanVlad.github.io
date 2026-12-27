@@ -163,9 +163,14 @@
         "button_hide": "Ascunde",
         "button": "Stack"
     },
-    "footer": {
-        "title": "HAI SĂ LUCRĂM ÎMPREUNĂ",
-        "connect": "CONNECTEAZĂ-TE",
-        "download": "Descarcă CV"
+    "contacts": {
+        "title": "Hai să lucrăm împreună",
+        "email": "Email",
+        "phone": "Telefon",
+        "telegram": "Telegram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "cv": "Descarcă CV-ul",
+        "photo": "Portretul lui Vlad Tofan"
     }
 }
