@@ -45,7 +45,11 @@
             "live": "Live",
             "source": "Source code",
             "in-progress": "In progress"
-        }
+        },
+        "more": "Click to view more",
+        "less": "Click to view less",
+        "previous": "Previous screenshot",
+        "next": "Next screenshot"
     },
     "stack": {
         "title": "Skills & Tehnologies",

@@ -1,11 +1,22 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-27',
 
-  modules: ['@nuxtjs/i18n'],
+  modules: ['@nuxt/ui', '@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
-  vite: { plugins: [tailwindcss()] },
+
+  // Nuxt UI brings Tailwind. The site has its own font and only a dark look.
+  app: { head: { htmlAttrs: { class: 'dark' } } },
+  ui: {
+    fonts: false,
+    colorMode: false,
+    // Styles only for the components in use
+    experimental: { componentDetection: true },
+  },
+  icon: {
+    customCollections: [{ prefix: 'custom', dir: './app/assets/icons' }],
+    // Icons are part of the build, never fetched from another server
+    provider: 'none',
+  },
 
   // Same as the static preset, plus the .nojekyll file GitHub Pages needs to serve /_nuxt
   nitro: { preset: 'github_pages' },

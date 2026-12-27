@@ -45,7 +45,11 @@
             "live": "Live",
             "source": "Cod sursă",
             "in-progress": "În lucru"
-        }
+        },
+        "more": "Apasă pentru mai mult",
+        "less": "Apasă pentru a restrânge",
+        "previous": "Captura precedentă",
+        "next": "Captura următoare"
     },
     "stack": {
         "title": "Abilități & Tehnologii",

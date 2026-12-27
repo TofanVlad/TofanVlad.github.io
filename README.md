@@ -1,6 +1,6 @@
 # tofanvlad.github.io
 
-Portfolio built with Nuxt 4, Tailwind CSS 4 and Three.js, generated as a static site for GitHub Pages.
+Portfolio built with Nuxt 4, Nuxt UI 4, Tailwind CSS 4 and Three.js, generated as a static site for GitHub Pages.
 
 ```sh
 npm install
