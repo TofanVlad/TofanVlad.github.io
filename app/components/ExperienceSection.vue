@@ -13,7 +13,7 @@ const stack = [
   { id: 'frontend', names: ['Vue', 'Nuxt', 'TypeScript', 'Tailwind CSS', 'Nuxt UI', 'Pinia'] },
   { id: 'scenes', names: ['Three.js', 'GLSL', 'Blender', 'Motion'] },
   { id: 'mobile', names: ['Capacitor'] },
-  { id: 'also', names: ['REST API', 'Git', 'SEO', 'Swiper'] },
+  { id: 'also', names: ['REST API', 'Git', 'SEO'] },
 ] as const
 </script>
 
