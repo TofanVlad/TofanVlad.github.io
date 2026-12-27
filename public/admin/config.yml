@@ -1,8 +1,7 @@
 backend:
   name: github
   repo: TofanVlad/TofanVlad.github.io
-  # Change to main when the redesign is merged
-  branch: feat/nuxt-redesign
+  branch: main
   # GitHub's own sign-in needs an OAuth server, which GitHub Pages can't run
   auth_methods: [token]
 
