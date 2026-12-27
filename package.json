@@ -4,25 +4,26 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc && vite build",
-    "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "test": "node --test \"tests/*.test.ts\"",
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "three": "^0.164.1",
-    "vue": "^3.4.21",
-    "vue-i18n": "^9.13.1"
+    "@nuxtjs/i18n": "^10.8.0",
+    "nuxt": "^4.7.1",
+    "three": "^0.188.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "@types/three": "^0.164.0",
-    "@vitejs/plugin-vue": "^5.0.4",
-    "autoprefixer": "^10.4.19",
-    "gh-pages": "^6.1.1",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.3",
-    "typescript": "^5.2.2",
-    "vite": "^5.2.0",
-    "vue-tsc": "^2.0.6"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.5"
   }
 }

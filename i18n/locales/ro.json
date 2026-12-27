@@ -9,7 +9,7 @@
     "header": {
         "based": "SITUAT ÎN MOLDOVA",
         "welcome_1": "BINE AȚI VENIT",
-        "welcome_2": "PORTOFOLIUL 2025",
+        "welcome_2": "PORTOFOLIUL {year}",
         "button": "DISPONIBIL",
         "specialize": "SPECIALIZAT ÎN EXPERIENȚE WEB INTERACTIVE"
     },

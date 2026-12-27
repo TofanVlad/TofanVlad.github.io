@@ -9,7 +9,7 @@
     "header": {
         "based": "BASED IN MOLDOVA",
         "welcome_1": "WELCOME TO",
-        "welcome_2": "MY PORTFOLIO 2025",
+        "welcome_2": "MY PORTFOLIO {year}",
         "button": "OPEN TO WORK",
         "specialize": "SPECIALIZING IN INTERACTIVE WEB EXPERIENCES"
     },

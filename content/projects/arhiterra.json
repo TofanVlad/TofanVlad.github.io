@@ -1,0 +1,15 @@
+{
+  "title": { "en": "Arhiterra", "ro": "Arhiterra" },
+  "description": {
+    "en": "Commercial project for an architecture company.",
+    "ro": "Proiect comercial pentru o companie de arhitectură."
+  },
+  "year": 2025,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "Swiper"],
+  "images": ["/images/ARHITERRA.png"],
+  "link": "https://www.arhiterra.md/",
+  "type": "live",
+  "size": "large",
+  "order": 2
+}

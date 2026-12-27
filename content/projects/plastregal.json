@@ -1,0 +1,15 @@
+{
+  "title": { "en": "Plastregal", "ro": "Plastregal" },
+  "description": {
+    "en": "Website for a Moldovan maker of windows, doors and glass systems.",
+    "ro": "Site pentru un producător moldovean de ferestre, uși și sisteme din sticlă."
+  },
+  "year": 2026,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "Nuxt UI", "Motion"],
+  "images": [],
+  "link": "https://plastregal.md",
+  "type": "live",
+  "size": "large",
+  "order": 1
+}

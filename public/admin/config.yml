@@ -1,0 +1,58 @@
+backend:
+  name: github
+  repo: TofanVlad/TofanVlad.github.io
+  # Change to main when the redesign is merged
+  branch: feat/nuxt-redesign
+  # GitHub's own sign-in needs an OAuth server, which GitHub Pages can't run
+  auth_methods: [token]
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  # The fields mirror the Project type in app/utils/projects.ts
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    format: json
+    create: true
+    slug: '{{title.en}}'
+    summary: '{{order}}. {{title.en}} ({{fields.year}})'
+    fields:
+      - name: title
+        label: Title
+        widget: object
+        fields:
+          - { name: en, label: English, widget: string }
+          - { name: ro, label: Romanian, widget: string }
+      - name: description
+        label: Description
+        widget: object
+        fields:
+          - { name: en, label: English, widget: text }
+          - { name: ro, label: Romanian, widget: text }
+      - { name: year, label: Year, widget: number, value_type: int, min: 2020 }
+      - name: role
+        label: Role
+        widget: object
+        fields:
+          - { name: en, label: English, widget: string, default: Frontend developer }
+          - { name: ro, label: Romanian, widget: string, default: Frontend developer }
+      - { name: technologies, label: Technologies, widget: list }
+      - { name: images, label: Images, widget: image, multiple: true, required: false }
+      - { name: link, label: Link, widget: string, required: false, pattern: ['^https://', 'Start with https://'] }
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - { label: Live, value: live }
+          - { label: Source code, value: source }
+          - { label: In progress, value: in-progress }
+      - name: size
+        label: Size
+        widget: select
+        options:
+          - { label: Large, value: large }
+          - { label: Small, value: small }
+      - { name: order, label: Order, widget: number, value_type: int, min: 1 }

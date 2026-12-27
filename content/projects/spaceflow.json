@@ -1,0 +1,14 @@
+{
+  "title": { "en": "Spaceflow", "ro": "Spaceflow" },
+  "description": {
+    "en": "Website in progress, built with Nuxt on top of a Django API.",
+    "ro": "Site în lucru, construit cu Nuxt peste un API Django."
+  },
+  "year": 2026,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "UnoCSS", "Motion"],
+  "images": [],
+  "type": "in-progress",
+  "size": "small",
+  "order": 6
+}

@@ -1,9 +1,16 @@
-# Vue 3 + TypeScript + Vite
+# tofanvlad.github.io
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Portfolio built with Nuxt 4, Tailwind CSS 4 and Three.js, generated as a static site for GitHub Pages.
 
-## Recommended Setup
+```sh
+npm install
+npm run dev        # http://localhost:3000, Romanian at /ro/
+npm run generate   # static build in .output/public
+npm run typecheck
+npm test
+```
 
-- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (previously Volar) and disable Vetur
-
-- Use [vue-tsc](https://github.com/vuejs/language-tools/tree/master/packages/tsc) for performing the same type checking from the command line, or for generating d.ts files for SFCs.
+- `app/three` holds the 3D scenes. They only run in the browser.
+- `content/projects` has one JSON file per project, editable at `/admin` (Sveltia CMS). Sign in with a GitHub access token, or choose "Work with Local Repository" while developing.
+- `i18n/locales` holds the English and Romanian texts.
+- `src` is the previous Vite site's code for sections that haven't been rebuilt yet.
