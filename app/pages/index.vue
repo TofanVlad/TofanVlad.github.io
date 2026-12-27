@@ -1,7 +1,3 @@
-<script setup lang="ts">
-useSceneScroll()
-</script>
-
 <template>
   <div>
     <HeroSection />

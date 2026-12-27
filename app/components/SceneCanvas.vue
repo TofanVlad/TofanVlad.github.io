@@ -1,14 +1,21 @@
 <script setup lang="ts">
 const canvas = useTemplateRef('canvas')
-let dispose: (() => void) | undefined
+const nuxtApp = useNuxtApp()
+const cleanups: (() => void)[] = []
 
 onMounted(async () => {
-  // Three.js stays out of the prerender and out of the first bundle
-  const { createScene } = await import('~/three/scene')
-  if (canvas.value) dispose = createScene(canvas.value)
+  // Three.js and GSAP stay out of the prerender and out of the first bundle
+  const [{ createScene }, { followScroll }] = await Promise.all([
+    import('~/three/scene'),
+    import('~/three/scroll'),
+  ])
+  if (!canvas.value) return
+
+  const { measure, stop } = followScroll()
+  cleanups.push(stop, nuxtApp.hook('page:finish', measure), createScene(canvas.value))
 })
 
-onBeforeUnmount(() => dispose?.())
+onBeforeUnmount(() => cleanups.forEach(cleanup => cleanup()))
 </script>
 
 <template>
