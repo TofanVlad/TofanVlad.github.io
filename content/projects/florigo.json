@@ -7,7 +7,12 @@
   "year": 2026,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "Nuxt UI", "Tailwind CSS", "Capacitor"],
-  "images": [],
+  "images": [
+    "/images/florigo-catalog.webp",
+    "/images/florigo-product.webp",
+    "/images/florigo-catalog-phone.webp",
+    "/images/florigo-product-phone.webp"
+  ],
   "link": "https://florigo.md",
   "type": "live",
   "size": "small",
