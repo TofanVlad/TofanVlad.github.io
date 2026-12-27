@@ -7,7 +7,10 @@
   "year": 2024,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "API"],
-  "images": ["/images/Tehnoconduct.png"],
+  "images": [
+    "/images/tehnoconduct-home.webp",
+    "/images/tehnoconduct-catalog.webp"
+  ],
   "link": "https://tehnoconduct.md",
   "type": "live",
   "size": "small",

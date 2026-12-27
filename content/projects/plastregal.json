@@ -7,7 +7,13 @@
   "year": 2026,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "Nuxt UI", "Motion"],
-  "images": [],
+  "images": [
+    "/images/plastregal-home.webp",
+    "/images/plastregal-project.webp",
+    "/images/plastregal-projects.webp",
+    "/images/plastregal-collections.webp",
+    "/images/plastregal-home-phone.webp"
+  ],
   "link": "https://plastregal.md",
   "type": "live",
   "size": "large",

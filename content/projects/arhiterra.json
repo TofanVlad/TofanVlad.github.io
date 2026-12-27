@@ -7,7 +7,12 @@
   "year": 2025,
   "role": { "en": "Frontend developer", "ro": "Frontend developer" },
   "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "Swiper"],
-  "images": ["/images/ARHITERRA.png"],
+  "images": [
+    "/images/arhiterra-home.webp",
+    "/images/arhiterra-project.webp",
+    "/images/arhiterra-portfolio.webp",
+    "/images/arhiterra-home-phone.webp"
+  ],
   "link": "https://www.arhiterra.md/",
   "type": "live",
   "size": "large",
