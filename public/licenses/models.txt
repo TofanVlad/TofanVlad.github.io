@@ -1,0 +1,13 @@
+Two of the 3D models in /models were made by others.
+
+horse.glb
+  "Horse" by Quaternius
+  https://poly.pizza/m/qvTrSG9pZF
+  Licence: CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+  Modified: only the grazing animation kept, compressed for the web.
+
+boat.glb
+  "Low Poly Boat" by eucalyp555
+  https://sketchfab.com/3d-models/low-poly-boat-21df7f234e2e4a139e0b06632083c937
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Modified: green parts made red, compressed for the web.

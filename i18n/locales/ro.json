@@ -1,0 +1,176 @@
+{
+    "nav": {
+        "home": "Acasă",
+        "projects": "Proiecte",
+        "about": "Despre",
+        "contacts": "Contacte",
+        "menu": "Meniu",
+        "work": "3D",
+        "game": "Joc",
+        "experience": "Experiență"
+    },
+    "header": {
+        "based": "SITUAT ÎN MOLDOVA",
+        "welcome_1": "BINE AȚI VENIT",
+        "welcome_2": "PORTOFOLIUL {year}",
+        "button": "DISPONIBIL",
+        "specialize": "SPECIALIZAT ÎN EXPERIENȚE WEB INTERACTIVE"
+    },
+    "about": {
+        "title": "Despre mine",
+        "intro": "Sunt Vlad, am {age} de ani și sunt frontend developer din Moldova. Creez site-uri, aplicații web și scene 3D interactive.",
+        "background": "Lucrez în domeniu din 2023, întâi la TweenyOne, apoi la Triseidon, la site-uri pentru clienți în Vue și Nuxt și la scene 3D făcute cu Blender și Three.js. Acum îmi caut următoarea echipă.",
+        "based": "Locație",
+        "based_value": "Chișinău, Moldova",
+        "studying": "Studii",
+        "studying_value": "Tehnologii informaționale la Universitatea Tehnică a Moldovei, absolvire în 2028",
+        "status": "Status",
+        "status_value": "Disponibil",
+        "exp": "EXPERIENȚĂ PROFESIONALĂ",
+        "exp_desc": "Lucrând la Tweenyone SRL, am dezvoltat pagini web pentru a satisface cerințele fiecărui client, implementând în același timp un design responsive.",
+        "exp_desc2": "LA TRISEIDON SRL, AM IMPLEMENTAT DESIGN RESPONSIV ȘI MODULAR. DE ASEMENEA, AM CREAT SCENE 3D ANIMATE COMPLET PERSONALIZATE UTILIZÂND THREE.JS ȘI BLENDER.",
+        "education": "EDUCAȚIE",
+        "education_web_1": "ADMINISTRAREA APLICAȚIILOR WEB",
+        "education_web_2": "CENTRU DE EXCELENȚĂ ÎN ECONOMIE ȘI FINANȚE",
+        "education_utm_1": "TEHNOLOGII INFORMAȚIONALE",
+        "education_utm_2": "UNIVERSITATEA TEHNICĂ A MOLDOVEI",
+        "city": "CHIȘINĂU"
+    },
+    "projects": {
+        "title": "Proiecte selectate",
+        "visit": "Vizitează site-ul",
+        "code": "Vezi codul",
+        "role": "Rol",
+        "technologies": "Tehnologii",
+        "screenshots": "Capturi din {title}",
+        "screenshot": "{title}, captura {number}",
+        "type": {
+            "live": "Live",
+            "source": "Cod sursă",
+            "in-progress": "În lucru"
+        },
+        "more": "Apasă pentru mai mult",
+        "less": "Apasă pentru a restrânge",
+        "previous": "Captura precedentă",
+        "next": "Captura următoare"
+    },
+    "work": {
+        "title": "Lucrări 3D",
+        "type": "Tip",
+        "tools": "Realizat cu",
+        "triangles": "Triunghiuri",
+        "client": "Lucrare pentru client",
+        "logo": "Logo de companie",
+        "hover": "Treci cu mouse-ul ca să vezi culorile",
+        "models": {
+            "onedev": {
+                "title": "Logo OneDev",
+                "description": "Un logo plat transformat în metal lustruit, care prinde lumina când se mișcă."
+            },
+            "cart": {
+                "title": "Căruță cu coviltir",
+                "description": "Am modelat-o în Blender, până la spițele roților și colțarele metalice, și i-am construit scena în Three.js."
+            },
+            "atv": {
+                "title": "ATV",
+                "description": "Modelat în Blender din 25 de piese, cu profil pe anvelope și arcuri la suspensie."
+            }
+        },
+        "more": "Alte scene",
+        "credit": "Model: {model} de {author}, {license}, modificat",
+        "scenes": {
+            "horse": {
+                "title": "Cal",
+                "description": "Făcută pentru un client, aici cu un alt cal. Scena și shaderele sunt ale mele, calul și animația lui sunt gata făcute."
+            },
+            "boat": {
+                "title": "Barcă",
+                "description": "Lucrare pentru client. Apa, nisipul și mișcarea sunt ale mele, barca este un model gata făcut."
+            },
+            "coins": {
+                "title": "Monede",
+                "description": "Opt monede care se deschid în evantai cât timp cercul lor se rotește."
+            },
+            "foliage": {
+                "title": "Shadere",
+                "description": "Frunze în patru tonuri plate care urmăresc lumina, ca într-un desen."
+            }
+        }
+    },
+    "game": {
+        "title": "E timpul pentru un joc",
+        "description": "Versiunea mea a jocului clasic, făcută prima dată în 2024 și redesenată pentru această pagină. Primul pătrat deschis este mereu sigur.",
+        "how": {
+            "mouse": "Click pentru a deschide un pătrat, click dreapta pentru a marca o mină. Când un număr are toate steagurile, apasă pe el ca să deschizi pătratele din jur. Merg și săgețile, Enter și F.",
+            "touch": "Atinge un pătrat ca să-l deschizi. Pentru a marca mine, activează întâi steagul. Când un număr are toate steagurile, atinge-l ca să deschizi pătratele din jur."
+        },
+        "first": "Prima versiune",
+        "source": "Vezi codul original",
+        "left": "Mine rămase",
+        "time": "Secunde",
+        "restart": "Joc nou",
+        "level": "Nivel",
+        "levels": {
+            "easy": "Ușor",
+            "medium": "Mediu",
+            "hard": "Greu"
+        },
+        "flag": "Steag",
+        "won": "Câmp curățat în {seconds} s.",
+        "lost": "Aceea era o mină. Mai încerci?",
+        "board": "Câmp de mine, {size} pe {size}",
+        "square": {
+            "label": "Rândul {row}, coloana {column}: {state}",
+            "closed": "închis",
+            "empty": "gol",
+            "count": "mine în jur: {count}",
+            "flag": "steag",
+            "wrong": "steag greșit",
+            "mine": "mină"
+        }
+    },
+    "experience": {
+        "title": "Experiență",
+        "role": "Frontend developer",
+        "jobs": {
+            "triseidon": "Site-uri responsive și modulare pentru clienți și scene 3D animate la comandă, făcute cu Three.js și Blender.",
+            "tweenyone": "Pagini întregi construite după cerințele fiecărui client, care arată bine pe orice ecran."
+        },
+        "education": "Educație",
+        "schools": {
+            "utm": {
+                "name": "Universitatea Tehnică a Moldovei",
+                "subject": "Tehnologii informaționale"
+            },
+            "ceef": {
+                "name": "Centrul de Excelență în Economie și Finanțe",
+                "subject": "Administrarea aplicațiilor web"
+            }
+        },
+        "stack": "Stack",
+        "areas": {
+            "frontend": "Frontend",
+            "scenes": "3D și animație",
+            "mobile": "Aplicații mobile",
+            "also": "Altele"
+        },
+        "languages": "Limbi",
+        "languages_value": "Română, rusă, engleză"
+    },
+    "stack": {
+        "title": "Abilități & Tehnologii",
+        "button_show": "Arată",
+        "button_hide": "Ascunde",
+        "button": "Stack"
+    },
+    "contacts": {
+        "title": "Hai să lucrăm împreună",
+        "email": "Email",
+        "phone": "Telefon",
+        "telegram": "Telegram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "cv": "Descarcă CV-ul",
+        "photo": "Portretul lui Vlad Tofan"
+    }
+}

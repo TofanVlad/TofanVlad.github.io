@@ -1,0 +1,18 @@
+{
+  "title": { "en": "Tehnoconduct", "ro": "Tehnoconduct" },
+  "description": {
+    "en": "Built the frontend for tehnoconduct.md from scratch, with animations to enrich the user experience.",
+    "ro": "Am creat frontend-ul pentru tehnoconduct.md de la zero, cu animații pentru a îmbogăți experiența utilizatorului."
+  },
+  "year": 2024,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "Tailwind CSS", "API"],
+  "images": [
+    "/images/tehnoconduct-home.webp",
+    "/images/tehnoconduct-catalog.webp"
+  ],
+  "link": "https://tehnoconduct.md",
+  "type": "live",
+  "size": "small",
+  "order": 5
+}

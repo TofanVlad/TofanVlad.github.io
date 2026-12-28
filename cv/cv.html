@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  Source of "public/Tofan Vlad CV.pdf". To update it: change the text here, open this file in Edge or Chrome,
+  print it, choose "Save as PDF", and replace the PDF. It should stay on one A4 page.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vlad Tofan - Frontend developer - CV</title>
+  <meta name="author" content="Vlad Tofan">
+  <style>
+    @font-face { font-family: "Chakra Petch"; src: url(../public/font/ChakraPetch-Light.woff2); font-weight: 300; }
+    @font-face { font-family: "Chakra Petch"; src: url(../public/font/ChakraPetch-Regular.woff2); font-weight: 400; }
+    @font-face { font-family: "Chakra Petch"; src: url(../public/font/ChakraPetch-Medium.woff2); font-weight: 500; }
+
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* No kerning or joined letters, and wider spaces: programs that read CVs otherwise mix up some words */
+    body {
+      width: 210mm; height: 297mm; padding: 14mm 16mm 12mm;
+      background: white; color: #0e0e0e;
+      font: 400 9pt/1.43 "Chakra Petch", sans-serif; font-kerning: none; font-variant-ligatures: none; word-spacing: .07em; text-wrap: pretty;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 6mm; }
+    h1 { font-size: 34pt; font-weight: 300; line-height: 1; white-space: nowrap; text-transform: uppercase; }
+    header p { margin-top: 2mm; font-size: 13pt; line-height: 1.2; }
+    header ul { display: grid; grid-template-columns: auto auto; gap: .8mm 7mm; }
+
+    section { display: grid; grid-template-columns: 36mm 1fr; padding: 4.3mm 0; border-top: .25mm solid #b5b5b5; }
+    h2 { font-size: 8pt; font-weight: 500; line-height: 1.7; letter-spacing: .06em; text-transform: uppercase; }
+    h2::before { content: "+"; margin-right: 1.6mm; }
+    article + article { margin-top: 2.6mm; }
+    .title { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; }
+    h3 { font-size: 11pt; font-weight: 500; line-height: 1.3; }
+    h3 span, .muted { color: #555; font-weight: 400; }
+    h3 span { font-size: 9pt; }
+    .years { color: #555; white-space: nowrap; }
+    .points li { padding-left: 3.4mm; text-indent: -3.4mm; }
+    .points li::before { content: "–"; display: inline-block; width: 3.4mm; text-indent: 0; }
+    dl { display: grid; grid-template-columns: 33mm 1fr; gap: .7mm 0; }
+    dt { color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Vlad Tofan</h1>
+      <p>Frontend developer</p>
+    </div>
+    <ul>
+      <li><a href="mailto:tofanvladit@gmail.com">tofanvladit@gmail.com</a></li>
+      <li><a href="https://tofanvlad.github.io">tofanvlad.github.io</a></li>
+      <li><a href="tel:+37379077071">+373 79 077 071</a></li>
+      <li><a href="https://github.com/TofanVlad">github.com/TofanVlad</a></li>
+      <li><a href="https://t.me/tofanVlad">t.me/tofanVlad</a></li>
+      <li><a href="https://www.linkedin.com/in/vlad-tofan-349b70291/">linkedin.com/in/vlad-tofan-349b70291</a></li>
+      <li>Chișinău, Moldova</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>
+      I build websites, web apps and interactive 3D scenes. I've worked professionally since 2023, on client websites
+      in Vue and Nuxt and on 3D scenes made with Blender and Three.js. I also study Information Technology,
+      and I'm looking for my next team.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div>
+      <article>
+        <div class="title"><h3>Triseidon <span>/ Frontend developer, Chișinău</span></h3><p class="years">2024 – 2026</p></div>
+        <ul class="points">
+          <li>Built responsive, modular websites for clients, true to the design.</li>
+          <li>Created custom animated 3D scenes with Three.js and Blender.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="title"><h3>TweenyOne <span>/ Frontend developer, Chișinău</span></h3><p class="years">2023 – 2024</p></div>
+        <ul class="points">
+          <li>Built whole pages to each client's requests, made to work on every screen size.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div>
+      <article>
+        <div class="title"><h3>Plastregal <span>/ <a href="https://plastregal.md">plastregal.md</a></span></h3><p class="years">2026</p></div>
+        <p>Website for a Moldovan maker of windows, doors and glass systems.</p>
+        <p class="muted">Nuxt, TypeScript, Tailwind CSS, Nuxt UI, Motion</p>
+      </article>
+      <article>
+        <div class="title"><h3>RQM <span>/ <a href="https://rqm.md">rqm.md</a></span></h3><p class="years">2026</p></div>
+        <p>
+          Table service for restaurants: guests order from a QR code, and the staff see everything live. Made with a friend.
+          I worked on the frontend and helped build, maintain and test the mobile app.
+        </p>
+        <p class="muted">Nuxt, TypeScript, Nuxt UI, Tailwind CSS, Pinia, Capacitor</p>
+      </article>
+      <article>
+        <div class="title"><h3>FloriGo <span>/ <a href="https://florigo.md">florigo.md</a></span></h3><p class="years">2026</p></div>
+        <p>
+          Marketplace that brings Chișinău's flower shops together in one catalogue. Made with a friend.
+          I worked on the website and helped build, maintain and test the mobile app that is on the way.
+        </p>
+        <p class="muted">Nuxt, TypeScript, Nuxt UI, Tailwind CSS, Capacitor</p>
+      </article>
+      <article>
+        <div class="title"><h3>Arhiterra <span>/ <a href="https://www.arhiterra.md/">arhiterra.md</a></span></h3><p class="years">2025</p></div>
+        <p>Commercial project for an architecture company.</p>
+        <p class="muted">Nuxt, TypeScript, Tailwind CSS</p>
+      </article>
+      <article>
+        <div class="title"><h3>Tehnoconduct <span>/ <a href="https://tehnoconduct.md">tehnoconduct.md</a></span></h3><p class="years">2024</p></div>
+        <p>Frontend built from scratch, with animations.</p>
+        <p class="muted">Nuxt, TypeScript, Tailwind CSS</p>
+      </article>
+      <article>
+        <div class="title"><h3>3D work <span>/ <a href="https://tofanvlad.github.io/#work">tofanvlad.github.io</a></span></h3></div>
+        <p>
+          For a client: a covered cart and an ATV modelled in Blender, and animated scenes with my own shaders.
+          They are all in my portfolio, in 3D.
+        </p>
+        <p class="muted">Blender, Three.js, GLSL</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div>
+      <article>
+        <div class="title"><h3>Technical University of Moldova</h3><p class="years">2023 – 2028</p></div>
+        <p>Information Technology, graduating in 2028</p>
+      </article>
+      <article>
+        <div class="title"><h3>Center of Excellence in Economics and Finance</h3><p class="years">2019 – 2023</p></div>
+        <p>Administration of Web Applications</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <dt>Frontend</dt><dd>Vue, Nuxt, TypeScript, Tailwind CSS, Nuxt UI, Pinia</dd>
+      <dt>3D and animation</dt><dd>Three.js, GLSL, Blender, Motion</dd>
+      <dt>Mobile apps</dt><dd>Capacitor</dd>
+      <dt>Also</dt><dd>REST API, Git, SEO</dd>
+      <dt>Languages</dt><dd>Romanian, Russian, English</dd>
+    </dl>
+  </section>
+</body>
+</html>

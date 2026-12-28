@@ -1,0 +1,20 @@
+{
+  "title": { "en": "RQM", "ro": "RQM" },
+  "description": {
+    "en": "Table service for restaurants. Guests scan a QR code to order, call the waiter and ask for the bill, while waiters, kitchen and managers see everything live. Made with a friend: I worked on the frontend and helped build, maintain and test the mobile app, on desktop and mobile devices.",
+    "ro": "Sistem de servire pentru restaurante. Clienții scanează un cod QR ca să comande, să cheme ospătarul și să ceară nota, iar ospătarii, bucătăria și managerii văd totul live. Realizat împreună cu un prieten: am lucrat la frontend și am participat la dezvoltarea, mentenanța și testarea aplicației mobile, pe PC și pe dispozitive mobile."
+  },
+  "year": 2026,
+  "role": { "en": "Frontend developer", "ro": "Frontend developer" },
+  "technologies": ["Nuxt", "TypeScript", "Nuxt UI", "Tailwind CSS", "Pinia", "Capacitor"],
+  "images": [
+    "/images/rqm-home.webp",
+    "/images/rqm-ordering.webp",
+    "/images/rqm-dashboard.webp",
+    "/images/rqm-home-phone.webp"
+  ],
+  "link": "https://rqm.md",
+  "type": "live",
+  "size": "small",
+  "order": 3
+}

@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Free for any use, see public/font/OFL.txt. Slightly smaller, because its letters are wide for their height. */
+@font-face {
+  font-family: "Chakra Petch";
+  src: url(/font/ChakraPetch-Bold.woff2);
+  font-weight: 700;
+  size-adjust: 95%;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url(/font/ChakraPetch-Medium.woff2);
+  font-weight: 500;
+  size-adjust: 95%;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url(/font/ChakraPetch-Regular.woff2);
+  font-weight: 400;
+  size-adjust: 95%;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url(/font/ChakraPetch-Light.woff2);
+  font-weight: 300;
+  size-adjust: 95%;
+}
+
+@theme {
+  --font-sans: "Chakra Petch", sans-serif;
+  --breakpoint-xs: 30rem;
+
+  --color-ink: #0e0e0e;
+  /* Reserved for "available" and "live" */
+  --color-available: #22c55e;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ink);
+    color: white;
+    overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  /* Projects unfold in place. Browsers that can't animate to auto height just open them. */
+  .project::details-content {
+    height: 0;
+    overflow-y: clip;
+    transition: height 0.5s ease, content-visibility 0.5s allow-discrete;
+  }
+
+  .project[open]::details-content {
+    height: auto;
+  }
+}

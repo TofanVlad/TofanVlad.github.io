@@ -1,0 +1,176 @@
+{
+    "nav": {
+        "home": "Welcome",
+        "projects": "Projects",
+        "about": "About",
+        "contacts": "Contacts",
+        "menu": "Menu",
+        "work": "3D",
+        "game": "Play",
+        "experience": "Experience"
+    },
+    "header": {
+        "based": "BASED IN MOLDOVA",
+        "welcome_1": "WELCOME TO",
+        "welcome_2": "MY PORTFOLIO {year}",
+        "button": "OPEN TO WORK",
+        "specialize": "SPECIALIZING IN INTERACTIVE WEB EXPERIENCES"
+    },
+    "about": {
+        "title": "About me",
+        "intro": "I'm Vlad, a {age}-year-old frontend developer from Moldova. I build websites, web apps and interactive 3D scenes.",
+        "background": "I've worked professionally since 2023, first at TweenyOne and then at Triseidon, on client websites in Vue and Nuxt and on 3D scenes made with Blender and Three.js. Now I'm looking for my next team.",
+        "based": "Based in",
+        "based_value": "Chișinău, Moldova",
+        "studying": "Studying",
+        "studying_value": "Information Technology at the Technical University of Moldova, graduating in 2028",
+        "status": "Status",
+        "status_value": "Open to work",
+        "exp": "PROFESSIONAL EXPERIENCE",
+        "exp_desc": "WHILE WORKING AT TWEENYONE SRL, I DEVELOPED WEBPAGES TO MEET THE REQUESTS OF EACH CLIENT, WHILE ALSO IMPLEMENTING RESPONSIVE DESIGN.",
+        "exp_desc2": "AT TRISEIDON SRL, I IMPLEMENTED RESPONSIVE AND MODULAR DESIGN. ALSO CREATED FULL CUSTOM ANIMATED 3D SCENES USING THREE.JS & BLENDER.",
+        "education": "EDUCATION",
+        "education_web_1": "ADMINISTRATION OF WEB APPLICATIONS",
+        "education_web_2": "CENTER OF EXCELLENCE IN ECONOMICS AND FINANCE",
+        "education_utm_1": "INFORMATIONAL TECHNOLOGIES",
+        "education_utm_2": "TECHNICAL UNIVERSITY OF MOLDOVA",
+        "city": "CHISINAU"
+    },
+    "projects": {
+        "title": "Selected works",
+        "visit": "Visit site",
+        "code": "View code",
+        "role": "Role",
+        "technologies": "Technologies",
+        "screenshots": "{title} screenshots",
+        "screenshot": "{title}, screenshot {number}",
+        "type": {
+            "live": "Live",
+            "source": "Source code",
+            "in-progress": "In progress"
+        },
+        "more": "Click to view more",
+        "less": "Click to view less",
+        "previous": "Previous screenshot",
+        "next": "Next screenshot"
+    },
+    "work": {
+        "title": "3D work",
+        "type": "Type",
+        "tools": "Made with",
+        "triangles": "Triangles",
+        "client": "Client work",
+        "logo": "Company logo",
+        "hover": "Hover to see it in colour",
+        "models": {
+            "onedev": {
+                "title": "OneDev logo",
+                "description": "A flat logo turned into polished metal that catches the light as it moves."
+            },
+            "cart": {
+                "title": "Covered cart",
+                "description": "I modelled it in Blender, down to the wheel spokes and the metal brackets, and built its scene in Three.js."
+            },
+            "atv": {
+                "title": "ATV",
+                "description": "Modelled in Blender from 25 parts, with tread on the tyres and springs in the suspension."
+            }
+        },
+        "more": "More scenes",
+        "credit": "Model: {model} by {author}, {license}, modified",
+        "scenes": {
+            "horse": {
+                "title": "Horse",
+                "description": "Made for a client, shown here with a different horse. Scene and shaders by me, the horse and its animation are ready-made."
+            },
+            "boat": {
+                "title": "Boat",
+                "description": "Client work. Water, sand and motion by me, the boat is a ready-made model."
+            },
+            "coins": {
+                "title": "Coins",
+                "description": "Eight coins that fan out while their ring turns."
+            },
+            "foliage": {
+                "title": "Shaders",
+                "description": "Leaves in four flat tones that follow the light, like a drawing."
+            }
+        }
+    },
+    "game": {
+        "title": "Time for a game",
+        "description": "My own version of the classic, first built in 2024 and redrawn for this page. The first square you open is always safe.",
+        "how": {
+            "mouse": "Click to open a square, right-click to flag a mine. Once a number has all its flags, click it to open the squares around it. The arrow keys, Enter and F work too.",
+            "touch": "Tap to open a square. To mark mines, turn on the flag first. Once a number has all its flags, tap it to open the squares around it."
+        },
+        "first": "First version",
+        "source": "View the original code",
+        "left": "Mines left",
+        "time": "Seconds",
+        "restart": "New game",
+        "level": "Level",
+        "levels": {
+            "easy": "Easy",
+            "medium": "Medium",
+            "hard": "Hard"
+        },
+        "flag": "Flag",
+        "won": "All clear in {seconds} s.",
+        "lost": "That was a mine. Try again?",
+        "board": "Minefield, {size} by {size}",
+        "square": {
+            "label": "Row {row}, column {column}: {state}",
+            "closed": "closed",
+            "empty": "empty",
+            "count": "mines nearby: {count}",
+            "flag": "flag",
+            "wrong": "wrong flag",
+            "mine": "mine"
+        }
+    },
+    "experience": {
+        "title": "Experience",
+        "role": "Frontend developer",
+        "jobs": {
+            "triseidon": "Responsive, modular websites for clients, and custom animated 3D scenes made with Three.js and Blender.",
+            "tweenyone": "Whole pages built to each client's requests, made to work on every screen size."
+        },
+        "education": "Education",
+        "schools": {
+            "utm": {
+                "name": "Technical University of Moldova",
+                "subject": "Information Technology"
+            },
+            "ceef": {
+                "name": "Center of Excellence in Economics and Finance",
+                "subject": "Administration of Web Applications"
+            }
+        },
+        "stack": "Stack",
+        "areas": {
+            "frontend": "Frontend",
+            "scenes": "3D and animation",
+            "mobile": "Mobile apps",
+            "also": "Also"
+        },
+        "languages": "Languages",
+        "languages_value": "Romanian, Russian, English"
+    },
+    "stack": {
+        "title": "Skills & Tehnologies",
+        "button_show": "Show",
+        "button_hide": "Hide",
+        "button": "Stack"
+    },
+    "contacts": {
+        "title": "Let's work together",
+        "email": "Email",
+        "phone": "Phone",
+        "telegram": "Telegram",
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "cv": "Download CV",
+        "photo": "Portrait of Vlad Tofan"
+    }
+}
